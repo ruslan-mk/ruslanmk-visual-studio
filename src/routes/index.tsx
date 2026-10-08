@@ -45,6 +45,8 @@ function toRows(items: Artwork[]) {
 function Index() {
   const [filter, setFilter] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
+  const [lbList, setLbList] = useState<Artwork[]>(artworks);
+  const openAll = (a: Artwork) => { setLbList(artworks); setOpen(artworks.indexOf(a)); };
   const visible = useMemo(() => artworks.filter(filters[filter].match), [filter]);
   const rows = useMemo(() => toRows(visible), [visible]);
   const close = useCallback(() => setOpen(null), []);
@@ -75,7 +77,7 @@ function Index() {
             </a>
           </div>
           <button
-            onClick={() => setOpen(artworks.indexOf(heroArtwork))}
+            onClick={() => openAll(heroArtwork)}
             className="order-1 flex justify-center lg:order-2"
             aria-label="Open artwork in full view"
           >
@@ -125,7 +127,7 @@ function Index() {
                       className="fade-in w-full"
                       style={row.length === 1 ? { maxWidth: `min(100%, calc(80svh * ${ar}))` } : { flex: `${ar} 1 0%` }}
                     >
-                      <button onClick={() => setOpen(idx)} className="group block w-full" aria-label={`View ${art.title ?? art.alt} full size`}>
+                      <button onClick={() => { setLbList(visible); setOpen(idx); }} className="group block w-full" aria-label={`View ${art.title ?? art.alt} full size`}>
                         <img
                           src={art.src}
                           alt={art.alt}
@@ -186,7 +188,7 @@ function Index() {
               <li><ContactLink value={artist.profileLabel} href={artist.profileUrl} /></li>
             </ul>
           </div>
-          <button onClick={() => setOpen(artworks.indexOf(closingArtwork))} aria-label="Open artwork in full view" className="flex justify-center">
+          <button onClick={() => openAll(closingArtwork)} aria-label="Open artwork in full view" className="flex justify-center">
             <img
               src={closingArtwork.src}
               alt={closingArtwork.alt}
@@ -198,12 +200,12 @@ function Index() {
           </button>
         </div>
         <p className="label-caps mx-auto mt-24 max-w-6xl text-ink-muted">
-          © {new Date().getFullYear()} {artist.name}. All artworks reproduced with permission.
+          © {new Date().getFullYear()} {artist.name}.
         </p>
       </footer>
 
       <Lightbox
-        items={open !== null && open >= visible.length ? artworks : visible.length ? visible : artworks}
+        items={lbList}
         index={open}
         onClose={close}
         onChange={setOpen}
