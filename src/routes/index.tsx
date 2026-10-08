@@ -32,7 +32,7 @@ const NAV = [
 function toRows(items: Artwork[]) {
   const rows: Artwork[][] = [];
   for (let i = 0; i < items.length; i++) {
-    const a = items[i];
+    const a = items[i]!;
     const next = items[i + 1];
     if (a.height > a.width && next) {
       rows.push([a, next]);
@@ -47,7 +47,7 @@ function Index() {
   const [open, setOpen] = useState<number | null>(null);
   const [lbList, setLbList] = useState<Artwork[]>(artworks);
   const openAll = (a: Artwork) => { setLbList(artworks); setOpen(artworks.indexOf(a)); };
-  const visible = useMemo(() => artworks.filter(filters[filter].match), [filter]);
+  const visible = useMemo(() => artworks.filter(filters[filter]!.match), [filter]);
   const rows = useMemo(() => toRows(visible), [visible]);
   const close = useCallback(() => setOpen(null), []);
 

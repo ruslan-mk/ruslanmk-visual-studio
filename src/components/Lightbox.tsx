@@ -32,6 +32,7 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
 
   if (index === null) return null;
   const art = items[index];
+  if (!art) return null;
   const meta = [art.title, art.technique, art.year].filter(Boolean).join(" · ");
 
   return (
