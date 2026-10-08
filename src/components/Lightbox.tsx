@@ -1,0 +1,98 @@
+import { useEffect, useRef } from "react";
+import type { Artwork } from "@/content/artworks";
+
+type Props = {
+  items: Artwork[];
+  index: number | null;
+  onClose: () => void;
+  onChange: (i: number) => void;
+};
+
+export function Lightbox({ items, index, onClose, onChange }: Props) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const open = index !== null;
+
+  useEffect(() => {
+    if (!open) return;
+    const prevFocus = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") onChange(((index ?? 0) + 1) % items.length);
+      if (e.key === "ArrowLeft") onChange(((index ?? 0) - 1 + items.length) % items.length);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      prevFocus?.focus();
+    };
+  }, [open, index, items.length, onClose, onChange]);
+
+  if (index === null) return null;
+  const art = items[index];
+  const meta = [art.title, art.technique, art.year].filter(Boolean).join(" · ");
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={art.title ?? art.alt}
+      className="fade-in fixed inset-0 z-50 flex flex-col bg-ink text-ink-foreground"
+      onClick={onClose}
+    >
+      <div className="flex items-center justify-between px-5 py-4 md:px-8">
+        <span className="label-caps text-ink-muted">
+          {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+        </span>
+        <button
+          ref={closeRef}
+          onClick={onClose}
+          className="label-caps p-2 text-ink-foreground transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-1"
+          aria-label="Close"
+        >
+          Close ✕
+        </button>
+      </div>
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4 md:px-20">
+        <img
+          key={art.id}
+          src={art.src}
+          alt={art.alt}
+          width={art.width}
+          height={art.height}
+          onClick={(e) => e.stopPropagation()}
+          className="fade-in max-h-full max-w-full object-contain"
+        />
+        {items.length > 1 && (
+          <>
+            <button
+              aria-label="Previous artwork"
+              onClick={(e) => {
+                e.stopPropagation();
+                onChange((index - 1 + items.length) % items.length);
+              }}
+              className="absolute left-0 top-1/2 -translate-y-1/2 px-3 py-8 font-display text-4xl text-ink-muted transition-colors hover:text-ink-foreground md:px-6"
+            >
+              ‹
+            </button>
+            <button
+              aria-label="Next artwork"
+              onClick={(e) => {
+                e.stopPropagation();
+                onChange((index + 1) % items.length);
+              }}
+              className="absolute right-0 top-1/2 -translate-y-1/2 px-3 py-8 font-display text-4xl text-ink-muted transition-colors hover:text-ink-foreground md:px-6"
+            >
+              ›
+            </button>
+          </>
+        )}
+      </div>
+      <div className="label-caps min-h-10 px-5 pb-5 text-center text-ink-muted">
+        {meta || art.categories.join(" · ")}
+      </div>
+    </div>
+  );
+}
