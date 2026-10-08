@@ -3,7 +3,7 @@
  * Links become clickable automatically once a value no longer starts with "[".
  */
 export const artist = {
-  name: "[ARTIST NAME]",
+  name: "RUSLAN MK",
   role: "Visual Artist",
   disciplines: "Painting · Drawing · Digital Art",
   bio: "[SHORT BIOGRAPHY — three or four short lines.]",
