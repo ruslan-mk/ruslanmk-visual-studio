@@ -128,7 +128,7 @@ export const artworks: Artwork[] = [
 ];
 
 /** Artwork used on the opening screen. */
-export const heroArtwork = artworks[0];
+export const heroArtwork = artworks[0]!;
 /** Artwork used as the closing visual in Contact. */
 export const closingArtwork = artworks.find((a) => a.id === "tecnica-2")!;
 
