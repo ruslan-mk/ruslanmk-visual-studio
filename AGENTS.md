@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Gallery pages (/works, /works/$category) are driven by the `galleries` list in src/content/artworks.ts and share the Gallery component with the homepage — so one artwork list controls every page.

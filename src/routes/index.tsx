@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useMemo, useState } from "react";
 import { artworks, closingArtwork, filters, heroArtwork, type Artwork } from "@/content/artworks";
 import { artist, isPlaceholder } from "@/content/artist";
 import { Lightbox } from "@/components/Lightbox";
+import { Gallery } from "@/components/Gallery";
 
 const TITLE = "Visual Artist Portfolio — Painting, Drawing & Digital Art";
 const DESC =
@@ -28,27 +29,12 @@ const NAV = [
   { href: "#contact", label: "Contact" },
 ];
 
-/** Groups artworks into rows: landscapes stand alone, portraits pair with the next work. */
-function toRows(items: Artwork[]) {
-  const rows: Artwork[][] = [];
-  for (let i = 0; i < items.length; i++) {
-    const a = items[i]!;
-    const next = items[i + 1];
-    if (a.height > a.width && next) {
-      rows.push([a, next]);
-      i++;
-    } else rows.push([a]);
-  }
-  return rows;
-}
-
 function Index() {
   const [filter, setFilter] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
   const [lbList, setLbList] = useState<Artwork[]>(artworks);
   const openAll = (a: Artwork) => { setLbList(artworks); setOpen(artworks.indexOf(a)); };
   const visible = useMemo(() => artworks.filter(filters[filter]!.match), [filter]);
-  const rows = useMemo(() => toRows(visible), [visible]);
   const close = useCallback(() => setOpen(null), []);
 
   return (
@@ -115,38 +101,11 @@ function Index() {
             </div>
           </div>
 
-          <div className="mx-auto flex max-w-6xl flex-col gap-20 md:gap-32">
-            {rows.map((row) => (
-              <div key={row.map((r) => r.id).join("-")} className="flex flex-col items-center gap-20 md:flex-row md:items-end md:gap-12">
-                {row.map((art) => {
-                  const ar = art.width / art.height;
-                  const idx = visible.indexOf(art);
-                  return (
-                    <figure
-                      key={art.id}
-                      className="fade-in w-full"
-                      style={row.length === 1 ? { maxWidth: `min(100%, calc(80svh * ${ar}))` } : { flex: `${ar} 1 0%` }}
-                    >
-                      <button onClick={() => { setLbList(visible); setOpen(idx); }} className="group block w-full" aria-label={`View ${art.title ?? art.alt} full size`}>
-                        <img
-                          src={art.src}
-                          alt={art.alt}
-                          width={art.width}
-                          height={art.height}
-                          loading="lazy"
-                          style={{ aspectRatio: `${art.width} / ${art.height}` }}
-                          className="h-auto w-full bg-muted object-contain transition-opacity duration-500 group-hover:opacity-90"
-                        />
-                      </button>
-                      <figcaption className="label-caps mt-4 flex justify-between gap-4 text-muted-foreground">
-                        <span>{art.title ?? ""}</span>
-                        <span>{art.categories.join(" · ")}</span>
-                      </figcaption>
-                    </figure>
-                  );
-                })}
-              </div>
-            ))}
+          <Gallery items={visible} onOpen={(i) => { setLbList(visible); setOpen(i); }} />
+          <div className="mx-auto mt-24 max-w-6xl text-center">
+            <Link to="/works" className="label-caps border-b border-muted-foreground pb-1 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground">
+              View all galleries
+            </Link>
           </div>
         </section>
 
