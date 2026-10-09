@@ -20,6 +20,12 @@ import instrumento from "@/assets/art/instrumento_espiritual.jpg.asset.json";
 import hiperrealismo from "@/assets/art/pintura_academica_hiperrealismo_retrato.jpg.asset.json";
 import tecnica2 from "@/assets/art/pintura_tecnica_creativa_2.jpg.asset.json";
 import tecnica4 from "@/assets/art/pintura_tecnica_creativa_4.jpg.asset.json";
+import arteDigital2d from "@/assets/art/arte_digital_2d.jpg.asset.json";
+import estiloCreativo from "@/assets/art/pintura_con_estilo_creativo.jpg.asset.json";
+import surrealista from "@/assets/art/pintura_surrealista.jpg.asset.json";
+import tecnica from "@/assets/art/pintura_tecnica_creativa.jpg.asset.json";
+import tecnica5 from "@/assets/art/pintura_tecnica_creativa_5.jpg.asset.json";
+import tecnica6 from "@/assets/art/pintura_tecnica_creativa_6.jpg.asset.json";
 
 export type Category =
   | "Traditional Painting"
@@ -27,7 +33,9 @@ export type Category =
   | "Digital Painting"
   | "Digital Illustration"
   | "Digital Art"
-  | "Figure Study";
+  | "Figure Study"
+  | "3D Sculpting"
+  | "Concept Art";
 
 export type Artwork = {
   id: string;
@@ -38,6 +46,10 @@ export type Artwork = {
   title?: string;
   categories: Category[];
   technique?: string;
+  /** Optional medium, e.g. "Oil on canvas". Fill in only if confirmed. */
+  media?: string;
+  /** Optional short description. Fill in only if confirmed. */
+  description?: string;
   year?: string;
   /** Original filename, kept for reference. */
   file: string;
@@ -81,6 +93,15 @@ export const artworks: Artwork[] = [
     file: "pintura_tecnica_creativa_2.jpg",
   },
   {
+    id: "surrealista",
+    src: surrealista.url,
+    width: 1920,
+    height: 1449,
+    alt: "Painting of a rusted nail triangle framing a sunset above a stormy sea of clouds",
+    categories: ["Traditional Painting"],
+    file: "pintura_surrealista.jpg",
+  },
+  {
     id: "retrato-digital",
     src: retratoDigital.url,
     width: 1920,
@@ -108,6 +129,15 @@ export const artworks: Artwork[] = [
     file: "instrumento_espiritual.jpg",
   },
   {
+    id: "tecnica-6",
+    src: tecnica6.url,
+    width: 2000,
+    height: 1590,
+    alt: "Painting of a cracked woman seated in grass beside a translucent blue figure",
+    categories: ["Traditional Painting"],
+    file: "pintura_tecnica_creativa_6.jpg",
+  },
+  {
     id: "combinacion",
     src: combinacion.url,
     width: 1134,
@@ -115,6 +145,42 @@ export const artworks: Artwork[] = [
     alt: "Kneeling cracked figure with colorful wings on a sepia landscape",
     categories: ["Traditional Painting", "Digital Art"],
     file: "combinacion_pintura_y_arte_digital.jpg",
+  },
+  {
+    id: "estilo-creativo",
+    src: estiloCreativo.url,
+    width: 1077,
+    height: 847,
+    alt: "Textured painting of two green aliens in casual clothes in a field with palm trees",
+    categories: ["Traditional Painting"],
+    file: "pintura_con_estilo_creativo.jpg",
+  },
+  {
+    id: "tecnica",
+    src: tecnica.url,
+    width: 1280,
+    height: 2000,
+    alt: "Painting of a cracked bust whose open head reveals a giant turquoise eye",
+    categories: ["Traditional Painting"],
+    file: "pintura_tecnica_creativa.jpg",
+  },
+  {
+    id: "tecnica-5",
+    src: tecnica5.url,
+    width: 2000,
+    height: 1421,
+    alt: "Painting of a curled cracked figure dissolving into a stream of blue cloud",
+    categories: ["Traditional Painting"],
+    file: "pintura_tecnica_creativa_5.jpg",
+  },
+  {
+    id: "arte-digital-2d",
+    src: arteDigital2d.url,
+    width: 1920,
+    height: 1187,
+    alt: "Digital artwork of a small figure on a ladder painting the star of a cracked flag",
+    categories: ["Digital Art"],
+    file: "arte_digital_2d.jpg",
   },
   {
     id: "tecnica-4",
@@ -145,3 +211,21 @@ export const filters: { label: string; match: (a: Artwork) => boolean }[] = [
       ),
   },
 ];
+
+/**
+ * GALLERY PAGES — one page per entry at /works/<slug>.
+ * A page only appears when at least one artwork matches it.
+ */
+export const galleries: { slug: string; label: string; categories: Category[] }[] = [
+  { slug: "painting", label: "Traditional Painting", categories: ["Traditional Painting"] },
+  { slug: "drawing", label: "Drawing and Illustration", categories: ["Traditional Drawing", "Digital Illustration", "Figure Study"] },
+  { slug: "digital", label: "Digital Painting and Digital Art", categories: ["Digital Painting", "Digital Art"] },
+  { slug: "3d-concept", label: "3D Sculpting and Concept Art", categories: ["3D Sculpting", "Concept Art"] },
+];
+
+export const worksIn = (slug: string) => {
+  const g = galleries.find((x) => x.slug === slug);
+  return g ? artworks.filter((a) => a.categories.some((c) => g.categories.includes(c))) : [];
+};
+
+export const activeGalleries = galleries.filter((g) => worksIn(g.slug).length > 0);
