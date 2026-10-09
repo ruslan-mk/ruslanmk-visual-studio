@@ -11,7 +11,7 @@ export const artist = {
   media: ["Traditional Painting", "Traditional Drawing", "Digital Painting", "Digital Art"],
   /** Only list software you confirm, e.g. ["Photoshop"]. Hidden while empty. */
   software: [] as string[],
-  email: "[lanradarte@gmail.com]",
+  email: "lanradarte@gmail.com",
   portfolioUrl: "https://ruslanmk.crevado.com/",
   profileLabel: "https://www.instagram.com/ruslanmartinez",
   profileUrl: "https://www.instagram.com/ruslanmartinez",
