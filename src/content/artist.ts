@@ -13,8 +13,8 @@ export const artist = {
   software: [] as string[],
   email: "[lanradarte@gmail.com]",
   portfolioUrl: "https://ruslanmk.crevado.com/",
-  profileLabel: "[https://www.instagram.com/ruslanmartinez",
-  profileUrl: "[https://www.instagram.com/ruslanmartinez",
+  profileLabel: "https://www.instagram.com/ruslanmartinez",
+  profileUrl: "https://www.instagram.com/ruslanmartinez",
 };
 
 export const isPlaceholder = (v: string) => !v || v.trim().startsWith("[");
