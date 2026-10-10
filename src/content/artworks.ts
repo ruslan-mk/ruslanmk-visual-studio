@@ -13,7 +13,7 @@
  */
 import expresionista from "@/assets/art/01_pintura_expresionista_creativa.jpg.asset.json";
 import plumilla from "@/assets/art/02_dibujo_plumilla.jpg.asset.json";
-import retratoDigital from "@/assets/art/Retrato_digital.jpg.asset.json";
+import retratoDigital from "@/assets/art/Retrato_digital_2.jpg.asset.json";
 import combinacion from "@/assets/art/combinacion_pintura_y_arte_digital.jpg.asset.json";
 import dibujoRetrato from "@/assets/art/dibujo_retrato.jpg.asset.json";
 import instrumento from "@/assets/art/instrumento_espiritual.jpg.asset.json";
@@ -108,7 +108,7 @@ export const artworks: Artwork[] = [
     height: 1286,
     alt: "Digital portrait of a smiling child with warm painterly textures",
     categories: ["Digital Painting"],
-    file: "Retrato_digital.jpg",
+    file: "Retrato_digital-2.jpg",
   },
   {
     id: "dibujo-retrato",
