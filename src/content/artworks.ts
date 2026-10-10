@@ -196,7 +196,7 @@ export const artworks: Artwork[] = [
 /** Artwork used on the opening screen. */
 export const heroArtwork = artworks[0]!;
 /** Artwork used as the closing visual in Contact. */
-export const closingArtwork = artworks.find((a) => a.id === "tecnica-2")!;
+export const closingArtwork = artworks.find((a) => a.id === "tecnica") ?? heroArtwork;
 
 /** Filter groups shown above the gallery. */
 export const filters: { label: string; match: (a: Artwork) => boolean }[] = [
