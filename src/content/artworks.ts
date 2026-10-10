@@ -108,7 +108,7 @@ export const artworks: Artwork[] = [
     height: 1286,
     alt: "Digital portrait of a smiling child with warm painterly textures",
     categories: ["Digital Painting"],
-    file: "Retrato_digital.jpg",
+    file: "Retrato_digital-2.jpg",
   },
   {
     id: "dibujo-retrato",
