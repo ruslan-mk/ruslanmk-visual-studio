@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Gallery pages (/works, /works/$category) are driven by the `galleries` list in src/content/artworks.ts and share the Gallery component with the homepage — so one artwork list controls every page.
+- Serve the existing editorial portfolio PDF through a lovable-assets pointer; the Contact link downloads the document without regenerating it or introducing backend dependencies or large repository files.
