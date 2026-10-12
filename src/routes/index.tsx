@@ -113,22 +113,16 @@ function Index() {
         <section id="about" className="border-t border-border px-6 py-24 md:px-12 md:py-32">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_2fr]">
             <p className="label-caps text-muted-foreground">About the Artist</p>
-            <div>
+            <div className="min-w-0 max-w-2xl">
               <h2 className="font-display text-4xl font-light md:text-5xl">{artist.name}</h2>
-              <p className="mt-6 max-w-xl font-display text-xl leading-relaxed text-muted-foreground">{artist.bio}</p>
-              <p className="label-caps mt-6">{artist.specialties}</p>
-              <div className="mt-16 grid gap-8 sm:grid-cols-2">
-                <div>
-                  <p className="label-caps text-muted-foreground">Media</p>
-                  <p className="mt-3 font-display text-lg">{artist.media.join(" · ")}</p>
+              <p className="mt-6 font-display text-xl leading-relaxed text-muted-foreground">{artist.bio}</p>
+              <p className="label-caps mt-8 leading-loose md:mt-10">{artist.specialties}</p>
+              {artist.software.length > 0 && (
+                <div className="mt-10">
+                  <p className="label-caps text-muted-foreground">Software</p>
+                  <p className="mt-3 font-display text-lg">{artist.software.join(" · ")}</p>
                 </div>
-                {artist.software.length > 0 && (
-                  <div>
-                    <p className="label-caps text-muted-foreground">Software</p>
-                    <p className="mt-3 font-display text-lg">{artist.software.join(" · ")}</p>
-                  </div>
-                )}
-              </div>
+              )}
             </div>
           </div>
         </section>
