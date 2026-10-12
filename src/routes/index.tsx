@@ -4,8 +4,10 @@ import { artworks, closingArtwork, filters, heroArtwork, type Artwork } from "@/
 import { artist, isPlaceholder } from "@/content/artist";
 import { Lightbox } from "@/components/Lightbox";
 import { Gallery } from "@/components/Gallery";
+import { Button } from "@/components/ui/button";
+import { Download } from "lucide-react";
 
-const TITLE = "Visual Artist Portfolio — Painting, Drawing & Digital Art";
+const TITLE = "RUSLAN MK — Painting, Drawing & Digital Art Portfolio";
 const DESC =
   "Selected works in traditional painting, drawing and digital art. Available for commissions, freelance and collaborations.";
 
@@ -18,6 +20,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: heroArtwork.src },
+      { name: "twitter:image", content: heroArtwork.src },
     ],
   }),
   component: Index,
@@ -140,6 +144,16 @@ function Index() {
               <li><ContactLink value={artist.portfolioUrl} href={artist.portfolioUrl} /></li>
               <li><ContactLink value={artist.profileLabel} href={artist.profileUrl} /></li>
             </ul>
+            <Button
+              asChild
+              variant="link"
+              className="label-caps mt-10 h-auto max-w-full rounded-none border-b border-ink-muted px-0 pb-1 text-ink-foreground hover:border-ink-foreground hover:no-underline focus-visible:ring-ink-foreground"
+            >
+              <a href="/downloads/RUSLAN_MK_Artist_Portfolio.pdf" download="RUSLAN_MK_Artist_Portfolio.pdf">
+                <Download aria-hidden="true" />
+                Download Portfolio PDF
+              </a>
+            </Button>
           </div>
           <button onClick={() => openAll(closingArtwork)} aria-label="Open artwork in full view" className="flex justify-center">
             <img
