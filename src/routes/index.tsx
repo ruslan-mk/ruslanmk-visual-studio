@@ -6,6 +6,7 @@ import { Lightbox } from "@/components/Lightbox";
 import { Gallery } from "@/components/Gallery";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
+import portfolioPdf from "@/assets/RUSLAN_MK_Artist_Portfolio.pdf.asset.json";
 
 const TITLE = "RUSLAN MK — Painting, Drawing & Digital Art Portfolio";
 const DESC =
@@ -20,8 +21,10 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: heroArtwork.src },
-      { name: "twitter:image", content: heroArtwork.src },
+      ...(heroArtwork.src.startsWith("https://") ? [
+        { property: "og:image", content: heroArtwork.src },
+        { name: "twitter:image", content: heroArtwork.src },
+      ] : []),
     ],
   }),
   component: Index,
@@ -149,7 +152,7 @@ function Index() {
               variant="link"
               className="label-caps mt-10 h-auto max-w-full rounded-none border-b border-ink-muted px-0 pb-1 text-ink-foreground hover:border-ink-foreground hover:no-underline focus-visible:ring-ink-foreground"
             >
-              <a href="/downloads/RUSLAN_MK_Artist_Portfolio.pdf" download="RUSLAN_MK_Artist_Portfolio.pdf">
+              <a href={portfolioPdf.url} download="RUSLAN_MK_Artist_Portfolio.pdf">
                 <Download aria-hidden="true" />
                 Download Portfolio PDF
               </a>
