@@ -1,0 +1,2 @@
+- [x] Synchronize the editorial PDF with current website content, preserving page order and navigation.
+- [x] Inspect every PDF page and update the Contact download to the verified version.
