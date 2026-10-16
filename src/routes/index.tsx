@@ -118,9 +118,9 @@ function Index() {
 
         {/* ABOUT + MEDIA */}
         <section id="about" className="border-t border-border px-6 py-24 md:px-12 md:py-32">
-          <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_2fr]">
+          <div className="mx-auto max-w-6xl">
             <p className="label-caps text-muted-foreground">About the Artist</p>
-            <div className="min-w-0 max-w-2xl">
+            <div className="mt-6 min-w-0 max-w-2xl">
               <h2 className="font-display text-4xl font-light md:text-5xl">{artist.name}</h2>
               <p className="mt-6 font-display text-xl leading-relaxed">{artist.bio}</p>
               <p className="label-caps mt-8 leading-loose md:mt-10">{artist.specialties}</p>
