@@ -14,7 +14,7 @@
 import expresionista from "@/assets/art/01_pintura_expresionista_creativa.jpg.asset.json";
 import plumilla from "@/assets/art/02_dibujo_plumilla.jpg.asset.json";
 import retratoDigital from "@/assets/art/Retrato_digital_2.jpg.asset.json";
-import combinacion from "@/assets/art/combinacion_pintura_y_arte_digital.jpg.asset.json";
+import combinacion from "@/assets/art/trascender_hacia_la_luz.jpg.asset.json";
 import dibujoRetrato from "@/assets/art/dibujo_retrato.jpg.asset.json";
 import instrumento from "@/assets/art/instrumento_espiritual.jpg.asset.json";
 import hiperrealismo from "@/assets/art/pintura_academica_hiperrealismo_retrato.jpg.asset.json";
@@ -140,11 +140,11 @@ export const artworks: Artwork[] = [
   {
     id: "combinacion",
     src: combinacion.url,
-    width: 1134,
-    height: 810,
-    alt: "Kneeling cracked figure with colorful wings on a sepia landscape",
+    width: 1920,
+    height: 1536,
+    alt: "Crawling cracked figure with one rainbow wing rising from his back over a sepia landscape",
     categories: ["Traditional Painting", "Digital Art"],
-    file: "combinacion_pintura_y_arte_digital.jpg",
+    file: "trascender_hacia_la_luz.jpg",
   },
   {
     id: "estilo-creativo",
