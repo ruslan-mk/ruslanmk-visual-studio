@@ -6,7 +6,7 @@ import { Lightbox } from "@/components/Lightbox";
 import { Gallery } from "@/components/Gallery";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
-import portfolioPdf from "@/assets/RUSLAN_MK_Artist_Portfolio_v4.pdf.asset.json";
+import portfolioPdf from "@/assets/RUSLAN_MK_Artist_Portfolio_v5.pdf.asset.json";
 
 const TITLE = "RUSLAN MK — Painting, Drawing & Digital Art Portfolio";
 const DESC =
