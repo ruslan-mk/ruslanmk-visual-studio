@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import type { Artwork } from "@/content/artworks";
 
 /** Groups artworks into rows: landscapes stand alone, portraits pair with the next work. */
@@ -16,45 +17,80 @@ export function toRows(items: Artwork[]) {
 
 type Props = { items: Artwork[]; onOpen: (index: number) => void };
 
-export function Gallery({ items, onOpen }: Props) {
+function Tile({ art, idx, onOpen }: { art: Artwork; idx: number; onOpen: (i: number) => void }) {
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-20 md:gap-32">
-      {toRows(items).map((row) => (
-        <div key={row.map((r) => r.id).join("-")} className="flex flex-col items-center gap-20 md:flex-row md:items-end md:gap-12">
-          {row.map((art) => {
-            const ar = art.width / art.height;
-            const idx = items.indexOf(art);
-            const sub = [art.media, art.year].filter(Boolean).join(" · ");
-            return (
-              <figure
-                key={art.id}
-                className="fade-in w-full"
-                style={row.length === 1 ? { maxWidth: `min(100%, calc(80svh * ${ar}))` } : { flex: `${ar} 1 0%` }}
-              >
-                <button onClick={() => onOpen(idx)} className="group block w-full" aria-label={`View ${art.title ?? art.alt} full size`}>
-                  <img
-                    src={art.src}
-                    alt={art.alt}
-                    width={art.width}
-                    height={art.height}
-                    loading="lazy"
-                    style={{ aspectRatio: `${art.width} / ${art.height}` }}
-                    className="h-auto w-full bg-muted object-contain transition-opacity duration-500 group-hover:opacity-90"
-                  />
-                </button>
-                <figcaption className="mt-4 text-muted-foreground">
-                  <div className="label-caps flex justify-between gap-4">
-                    <span>{art.title ?? ""}</span>
-                    <span>{art.categories.join(" · ")}</span>
-                  </div>
-                  {sub && <p className="label-caps mt-2">{sub}</p>}
-                  {art.description && <p className="mt-2 max-w-xl font-display text-lg">{art.description}</p>}
-                </figcaption>
-              </figure>
-            );
-          })}
+    <figure className="fade-in w-full">
+      <button onClick={() => onOpen(idx)} className="group block w-full overflow-hidden" aria-label={`View ${art.title ?? art.alt} full size`}>
+        <img
+          src={art.src}
+          alt={art.alt}
+          width={art.width}
+          height={art.height}
+          loading="lazy"
+          className="aspect-square w-full bg-muted object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      </button>
+      <figcaption className="label-caps mt-3 flex justify-between gap-4 text-muted-foreground">
+        <span>{art.title ?? ""}</span>
+        <span>{art.categories.join(" · ")}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function Gallery({ items, onOpen }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [offset, setOffset] = useState(0);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el || window.innerWidth < 768) return setOffset(0);
+      const r = el.getBoundingClientRect();
+      const progress = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+      setOffset(Math.max(0, Math.min(1, progress)));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const left = items.filter((_, i) => i % 2 === 0);
+  const right = items.filter((_, i) => i % 2 === 1);
+  // Right column starts lower and drifts up faster as you scroll.
+  const shift = 160 - offset * 320;
+
+  return (
+    <div ref={ref} className="mx-auto max-w-6xl">
+      <div className="flex flex-col gap-16 md:hidden">
+        {items.map((art, i) => (
+          <Tile key={art.id} art={art} idx={i} onOpen={onOpen} />
+        ))}
+      </div>
+      <div className="hidden grid-cols-2 gap-12 pb-40 md:grid lg:gap-20">
+        <div className="flex flex-col gap-20 lg:gap-28">
+          {left.map((art) => (
+            <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} />
+          ))}
         </div>
-      ))}
+        <div className="flex flex-col gap-20 will-change-transform lg:gap-28" style={{ transform: `translate3d(0, ${shift}px, 0)` }}>
+          {right.map((art) => (
+            <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
