@@ -69,8 +69,8 @@ export function Gallery({ items, onOpen }: Props) {
 
   const left = items.filter((_, i) => i % 2 === 0);
   const right = items.filter((_, i) => i % 2 === 1);
-  // Right column starts lower and drifts up faster as you scroll.
-  const shift = 160 - offset * 320;
+  // Right column starts slightly lower and lags behind the left as you scroll down.
+  const shift = 64 + offset * 368;
 
   return (
     <div ref={ref} className="mx-auto max-w-6xl">
@@ -79,7 +79,7 @@ export function Gallery({ items, onOpen }: Props) {
           <Tile key={art.id} art={art} idx={i} onOpen={onOpen} />
         ))}
       </div>
-      <div className="hidden grid-cols-2 gap-12 pb-40 md:grid lg:gap-20">
+      <div className="hidden grid-cols-2 gap-12 pb-56 md:grid lg:gap-20">
         <div className="flex flex-col gap-20 lg:gap-28">
           {left.map((art) => (
             <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} />
