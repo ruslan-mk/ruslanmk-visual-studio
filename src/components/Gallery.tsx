@@ -51,7 +51,8 @@ export function Gallery({ items, onOpen }: Props) {
       const el = ref.current;
       if (!el || window.innerWidth < 768) return setOffset(0);
       const r = el.getBoundingClientRect();
-      const progress = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+      // 0 while the gallery top is at/below the viewport top, so first images start aligned.
+      const progress = -r.top / Math.max(1, r.height - window.innerHeight);
       setOffset(Math.max(0, Math.min(1, progress)));
     };
     const onScroll = () => {
@@ -69,9 +70,9 @@ export function Gallery({ items, onOpen }: Props) {
 
   const left = items.filter((_, i) => i % 2 === 0);
   const right = items.filter((_, i) => i % 2 === 1);
-  // Right column starts slightly lower and lags behind the left as you scroll down.
-  // Travel is 35% larger than the original 320px parallax distance.
-  const shift = 64 + offset * 432;
+  // Columns start aligned; the right column then rises faster than the left as you scroll down,
+  // with double the previous 432px travel difference.
+  const shift = -offset * 864;
 
   return (
     <div ref={ref} className="mx-auto max-w-6xl">
@@ -80,7 +81,7 @@ export function Gallery({ items, onOpen }: Props) {
           <Tile key={art.id} art={art} idx={i} onOpen={onOpen} />
         ))}
       </div>
-      <div className="hidden grid-cols-2 gap-12 pb-56 md:grid lg:gap-20">
+      <div className="hidden grid-cols-2 gap-12 md:grid lg:gap-20">
         <div className="flex flex-col gap-20 lg:gap-28">
           {left.map((art) => (
             <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} />
