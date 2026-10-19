@@ -79,7 +79,7 @@ export function Gallery({ items, onOpen }: Props) {
           <Tile key={art.id} art={art} idx={i} onOpen={onOpen} />
         ))}
       </div>
-      <div className="hidden grid-cols-2 gap-12 pb-56 md:grid lg:gap-20">
+      <div className="hidden grid-cols-2 gap-12 pb-40 md:grid lg:gap-20">
         <div className="flex flex-col gap-20 lg:gap-28">
           {left.map((art) => (
             <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} />
