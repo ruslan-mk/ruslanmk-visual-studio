@@ -69,8 +69,8 @@ export function Gallery({ items, onOpen }: Props) {
 
   const left = items.filter((_, i) => i % 2 === 0);
   const right = items.filter((_, i) => i % 2 === 1);
-  // Right column starts lower and drifts up faster as you scroll.
-  const shift = 160 - offset * 320;
+  // Right column starts slightly lower and lags behind the left as you scroll down.
+  const shift = 64 + offset * 368;
 
   return (
     <div ref={ref} className="mx-auto max-w-6xl">
