@@ -192,6 +192,15 @@ export const artworks: Artwork[] = [
     categories: ["Traditional Painting"],
     file: "pintura_tecnica_creativa_4.jpg",
   },
+  {
+    id: "ratio-3x2",
+    src: ratio3x2.url,
+    width: 2000,
+    height: 1333,
+    alt: "Digital artwork of a woman floating through a starry nebula, reaching toward a figure emerging from red smoke",
+    categories: ["Digital Art"],
+    file: "01_ratio 3 x 2_10630 px × 7087 px.jpg",
+  },
 ];
 
 /** Artwork used on the opening screen. */
