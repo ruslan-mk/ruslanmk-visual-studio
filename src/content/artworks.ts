@@ -26,6 +26,7 @@ import surrealista from "@/assets/art/pintura_surrealista.jpg.asset.json";
 import tecnica from "@/assets/art/pintura_tecnica_creativa.jpg.asset.json";
 import tecnica5 from "@/assets/art/pintura_tecnica_creativa_5.jpg.asset.json";
 import tecnica6 from "@/assets/art/pintura_tecnica_creativa_6.jpg.asset.json";
+import ratio3x2 from "@/assets/art/digital_art_ratio_3x2.jpg.asset.json";
 
 export type Category =
   | "Traditional Painting"
