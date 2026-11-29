@@ -17,7 +17,6 @@ import retratoDigital from "@/assets/art/Retrato_digital_2.jpg.asset.json";
 import combinacion from "@/assets/art/trascender_hacia_la_luz.jpg.asset.json";
 import dibujoRetrato from "@/assets/art/dibujo_retrato.jpg.asset.json";
 import instrumento from "@/assets/art/instrumento_espiritual.jpg.asset.json";
-import hiperrealismo from "@/assets/art/pintura_academica_hiperrealismo_retrato.jpg.asset.json";
 import tecnica2 from "@/assets/art/pintura_tecnica_creativa_2.jpg.asset.json";
 import tecnica4 from "@/assets/art/pintura_tecnica_creativa_4.jpg.asset.json";
 import arteDigital2d from "@/assets/art/arte_digital_2d.jpg.asset.json";
@@ -67,13 +66,13 @@ export const artworks: Artwork[] = [
     file: "01_pintura_expresionista_creativa.jpg",
   },
   {
-    id: "hiperrealismo",
-    src: hiperrealismo.url,
-    width: 1920,
-    height: 1423,
-    alt: "Realist portrait painting of a couple in burgundy against a blue sky",
+    id: "tecnica-2",
+    src: tecnica2.url,
+    width: 1449,
+    height: 2000,
+    alt: "Painting of a woman with cracked skin and a green fist rising from her head",
     categories: ["Traditional Painting"],
-    file: "pintura_academica_hiperrealismo_retrato.jpg",
+    file: "pintura_tecnica_creativa_2.jpg",
   },
   {
     id: "plumilla",
@@ -85,13 +84,13 @@ export const artworks: Artwork[] = [
     file: "02_dibujo_plumilla.jpg",
   },
   {
-    id: "tecnica-2",
-    src: tecnica2.url,
-    width: 1449,
-    height: 2000,
-    alt: "Painting of a woman with cracked skin and a green fist rising from her head",
-    categories: ["Traditional Painting"],
-    file: "pintura_tecnica_creativa_2.jpg",
+    id: "retrato-digital",
+    src: retratoDigital.url,
+    width: 1920,
+    height: 1286,
+    alt: "Digital portrait of a smiling child with warm painterly textures",
+    categories: ["Digital Painting"],
+    file: "Retrato_digital-2.jpg",
   },
   {
     id: "surrealista",
@@ -103,13 +102,13 @@ export const artworks: Artwork[] = [
     file: "pintura_surrealista.jpg",
   },
   {
-    id: "retrato-digital",
-    src: retratoDigital.url,
-    width: 1920,
-    height: 1286,
-    alt: "Digital portrait of a smiling child with warm painterly textures",
-    categories: ["Digital Painting"],
-    file: "Retrato_digital-2.jpg",
+    id: "instrumento",
+    src: instrumento.url,
+    width: 1273,
+    height: 1959,
+    alt: "Golden ornamented cross that ends in a fork, on green marble",
+    categories: ["Digital Art"],
+    file: "instrumento_espiritual.jpg",
   },
   {
     id: "dibujo-retrato",
@@ -121,13 +120,13 @@ export const artworks: Artwork[] = [
     file: "dibujo_retrato.jpg",
   },
   {
-    id: "instrumento",
-    src: instrumento.url,
-    width: 1273,
-    height: 1959,
-    alt: "Golden ornamented cross that ends in a fork, on green marble",
-    categories: ["Digital Art"],
-    file: "instrumento_espiritual.jpg",
+    id: "combinacion",
+    src: combinacion.url,
+    width: 1920,
+    height: 1536,
+    alt: "Crawling cracked figure with one rainbow wing rising from his back over a sepia landscape",
+    categories: ["Traditional Painting", "Digital Art"],
+    file: "trascender_hacia_la_luz.jpg",
   },
   {
     id: "tecnica-6",
@@ -139,13 +138,13 @@ export const artworks: Artwork[] = [
     file: "pintura_tecnica_creativa_6.jpg",
   },
   {
-    id: "combinacion",
-    src: combinacion.url,
-    width: 1920,
-    height: 1536,
-    alt: "Crawling cracked figure with one rainbow wing rising from his back over a sepia landscape",
-    categories: ["Traditional Painting", "Digital Art"],
-    file: "trascender_hacia_la_luz.jpg",
+    id: "tecnica",
+    src: tecnica.url,
+    width: 1280,
+    height: 2000,
+    alt: "Painting of a cracked bust whose open head reveals a giant turquoise eye",
+    categories: ["Traditional Painting"],
+    file: "pintura_tecnica_creativa.jpg",
   },
   {
     id: "estilo-creativo",
@@ -157,13 +156,13 @@ export const artworks: Artwork[] = [
     file: "pintura_con_estilo_creativo.jpg",
   },
   {
-    id: "tecnica",
-    src: tecnica.url,
-    width: 1280,
-    height: 2000,
-    alt: "Painting of a cracked bust whose open head reveals a giant turquoise eye",
-    categories: ["Traditional Painting"],
-    file: "pintura_tecnica_creativa.jpg",
+    id: "arte-digital-2d",
+    src: arteDigital2d.url,
+    width: 1920,
+    height: 1187,
+    alt: "Digital artwork of a small figure on a ladder painting the star of a cracked flag",
+    categories: ["Digital Art"],
+    file: "arte_digital_2d.jpg",
   },
   {
     id: "tecnica-5",
@@ -175,13 +174,13 @@ export const artworks: Artwork[] = [
     file: "pintura_tecnica_creativa_5.jpg",
   },
   {
-    id: "arte-digital-2d",
-    src: arteDigital2d.url,
-    width: 1920,
-    height: 1187,
-    alt: "Digital artwork of a small figure on a ladder painting the star of a cracked flag",
+    id: "ratio-3x2",
+    src: ratio3x2.url,
+    width: 2000,
+    height: 1333,
+    alt: "Digital artwork of a woman floating through a starry nebula, reaching toward a figure emerging from red smoke",
     categories: ["Digital Art"],
-    file: "arte_digital_2d.jpg",
+    file: "01_ratio 3 x 2_10630 px × 7087 px.jpg",
   },
   {
     id: "tecnica-4",
@@ -191,15 +190,6 @@ export const artworks: Artwork[] = [
     alt: "Painting of entwined cracked figures in a starry void framed by torn handwritten papers",
     categories: ["Traditional Painting"],
     file: "pintura_tecnica_creativa_4.jpg",
-  },
-  {
-    id: "ratio-3x2",
-    src: ratio3x2.url,
-    width: 2000,
-    height: 1333,
-    alt: "Digital artwork of a woman floating through a starry nebula, reaching toward a figure emerging from red smoke",
-    categories: ["Digital Art"],
-    file: "01_ratio 3 x 2_10630 px × 7087 px.jpg",
   },
 ];
 
