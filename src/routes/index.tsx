@@ -6,7 +6,7 @@ import { Lightbox } from "@/components/Lightbox";
 import { Gallery } from "@/components/Gallery";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
-import portfolioPdf from "@/assets/RUSLAN_MK_Artist_Portfolio_v5.pdf.asset.json";
+import portfolioPdf from "@/assets/Coleccion_disponible_arte_ruslan_mk.pdf.asset.json";
 
 const TITLE = "RUSLAN MK — Painting, Drawing & Digital Art Portfolio";
 const DESC =
@@ -163,9 +163,9 @@ function Index() {
               variant="link"
               className="label-caps mt-10 h-auto max-w-full rounded-none border-b border-ink-muted px-0 pb-1 text-ink-foreground hover:border-ink-foreground hover:no-underline focus-visible:ring-ink-foreground"
             >
-              <a href={portfolioPdf.url} download="RUSLAN_MK_Artist_Portfolio.pdf">
+              <a href={portfolioPdf.url} download="Coleccion_disponible_arte_ruslan_mk.pdf">
                 <Download aria-hidden="true" />
-                Download Portfolio PDF
+                Download available catalog
               </a>
             </Button>
           </div>
