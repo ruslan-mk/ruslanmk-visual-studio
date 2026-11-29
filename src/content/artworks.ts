@@ -15,7 +15,6 @@ import expresionista from "@/assets/art/01_pintura_expresionista_creativa.jpg.as
 import plumilla from "@/assets/art/02_dibujo_plumilla.jpg.asset.json";
 import retratoDigital from "@/assets/art/Retrato_digital_2.jpg.asset.json";
 import combinacion from "@/assets/art/trascender_hacia_la_luz.jpg.asset.json";
-import dibujoRetrato from "@/assets/art/dibujo_retrato.jpg.asset.json";
 import instrumento from "@/assets/art/instrumento_espiritual.jpg.asset.json";
 import tecnica2 from "@/assets/art/pintura_tecnica_creativa_2.jpg.asset.json";
 import tecnica4 from "@/assets/art/pintura_tecnica_creativa_4.jpg.asset.json";
@@ -111,13 +110,13 @@ export const artworks: Artwork[] = [
     file: "instrumento_espiritual.jpg",
   },
   {
-    id: "dibujo-retrato",
-    src: dibujoRetrato.url,
-    width: 1241,
-    height: 924,
-    alt: "Graphite portrait drawing of a boy in profile looking at a tablet",
-    categories: ["Traditional Drawing"],
-    file: "dibujo_retrato.jpg",
+    id: "tecnica-6",
+    src: tecnica6.url,
+    width: 2000,
+    height: 1590,
+    alt: "Painting of a cracked woman seated in grass beside a translucent blue figure",
+    categories: ["Traditional Painting"],
+    file: "pintura_tecnica_creativa_6.jpg",
   },
   {
     id: "combinacion",
@@ -129,13 +128,13 @@ export const artworks: Artwork[] = [
     file: "trascender_hacia_la_luz.jpg",
   },
   {
-    id: "tecnica-6",
-    src: tecnica6.url,
-    width: 2000,
-    height: 1590,
-    alt: "Painting of a cracked woman seated in grass beside a translucent blue figure",
+    id: "estilo-creativo",
+    src: estiloCreativo.url,
+    width: 1077,
+    height: 847,
+    alt: "Textured painting of two green aliens in casual clothes in a field with palm trees",
     categories: ["Traditional Painting"],
-    file: "pintura_tecnica_creativa_6.jpg",
+    file: "pintura_con_estilo_creativo.jpg",
   },
   {
     id: "tecnica",
@@ -147,13 +146,13 @@ export const artworks: Artwork[] = [
     file: "pintura_tecnica_creativa.jpg",
   },
   {
-    id: "estilo-creativo",
-    src: estiloCreativo.url,
-    width: 1077,
-    height: 847,
-    alt: "Textured painting of two green aliens in casual clothes in a field with palm trees",
+    id: "tecnica-5",
+    src: tecnica5.url,
+    width: 2000,
+    height: 1421,
+    alt: "Painting of a curled cracked figure dissolving into a stream of blue cloud",
     categories: ["Traditional Painting"],
-    file: "pintura_con_estilo_creativo.jpg",
+    file: "pintura_tecnica_creativa_5.jpg",
   },
   {
     id: "arte-digital-2d",
@@ -165,13 +164,13 @@ export const artworks: Artwork[] = [
     file: "arte_digital_2d.jpg",
   },
   {
-    id: "tecnica-5",
-    src: tecnica5.url,
-    width: 2000,
-    height: 1421,
-    alt: "Painting of a curled cracked figure dissolving into a stream of blue cloud",
+    id: "tecnica-4",
+    src: tecnica4.url,
+    width: 1087,
+    height: 700,
+    alt: "Painting of entwined cracked figures in a starry void framed by torn handwritten papers",
     categories: ["Traditional Painting"],
-    file: "pintura_tecnica_creativa_5.jpg",
+    file: "pintura_tecnica_creativa_4.jpg",
   },
   {
     id: "ratio-3x2",
@@ -181,15 +180,6 @@ export const artworks: Artwork[] = [
     alt: "Digital artwork of a woman floating through a starry nebula, reaching toward a figure emerging from red smoke",
     categories: ["Digital Art"],
     file: "01_ratio 3 x 2_10630 px × 7087 px.jpg",
-  },
-  {
-    id: "tecnica-4",
-    src: tecnica4.url,
-    width: 1087,
-    height: 700,
-    alt: "Painting of entwined cracked figures in a starry void framed by torn handwritten papers",
-    categories: ["Traditional Painting"],
-    file: "pintura_tecnica_creativa_4.jpg",
   },
 ];
 
