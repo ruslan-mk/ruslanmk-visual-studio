@@ -144,6 +144,7 @@ function Index() {
             <p className="label-caps mt-4">{artist.role}</p>
             <ul className="mt-12 space-y-4 font-display text-xl">
               <li><ContactLink value={artist.email} href={`mailto:${artist.email}`} /></li>
+              <li><ContactLink value={artist.whatsapp} href={artist.whatsappUrl} /></li>
               <li><ContactLink value={artist.portfolioUrl} href={artist.portfolioUrl} /></li>
               <li><ContactLink value={artist.profileLabel} href={artist.profileUrl} /></li>
             </ul>

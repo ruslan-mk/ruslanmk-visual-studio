@@ -12,6 +12,8 @@ export const artist = {
   /** Only list software you confirm, e.g. ["Photoshop"]. Hidden while empty. */
   software: [] as string[],
   email: "lanradarte@gmail.com",
+  whatsapp: "+55 11 94059-3016",
+  whatsappUrl: "https://wa.me/5511940593016",
   portfolioUrl: "https://ruslanmk.crevado.com/",
   profileLabel: "https://www.instagram.com/ruslanmartinez",
   profileUrl: "https://www.instagram.com/ruslanmartinez",
