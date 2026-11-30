@@ -31,7 +31,6 @@ function About() {
           <div className="mt-6 min-w-0 max-w-2xl">
             <h1 className="font-display text-4xl font-light md:text-5xl">{artist.name}</h1>
             <p className="mt-6 font-display text-xl leading-relaxed">{artist.bio}</p>
-            <p className="label-caps mt-8 leading-loose md:mt-10">{artist.specialties}</p>
             {artist.software.length > 0 && (
               <div className="mt-10">
                 <p className="label-caps text-muted-foreground">Software</p>
