@@ -6,6 +6,14 @@ export const artist = {
   name: "RUSLAN MK",
   role: "Visual Artist",
   disciplines: "Painting · Drawing · Digital Art",
+  /** Opening statement shown under the name in the homepage header. One entry per line. */
+  statement: [
+    "I am, quite simply, a traveler through images and memories.",
+    "My brushes seek the invisible—the traces of time, the vibrations of the mind, the shadow that becomes light.",
+    "I am not interested in repeating what has already been said, but rather in adding a new heartbeat to the endless river of creation.",
+    "Here you will find fragments of my vision: works that are windows, mirrors, and paths.",
+    "I invite you to explore them with me.",
+  ],
   bio: "Visual artist with over 20 years of experience in traditional and digital art. Specialized in painting, illustration, and sculpture, combining strong technical skills with a deep understanding of color, light, form, and composition. His work is imbued with a conceptual approach rooted in a different perspective – not merely that of the artist, but also that of the psychologist, as he possesses training in both fields.\u00a0\n\n",
   specialties: "ARTISTIC SPECIALTIES\u00a0\u00a0\n\n\nTRADITIONAL AND DIGITAL PAINTING, DRAWING, ILLUSTRATION, DIGITAL ART, 3D SCULPTING, CONCEPT ART, CHARACTER DESIGN, COLOR THEORY, LIGHT AND SHADOW, FORM AND VOLUME, VISUAL COMPOSITION, AND DIGITAL IMAGE CREATION.",
   media: ["Traditional Painting", "Traditional Drawing", "Digital Painting", "Digital Art"],

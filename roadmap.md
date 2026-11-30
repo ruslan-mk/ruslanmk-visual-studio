@@ -4,3 +4,4 @@
 - [x] Replace the Selected Works artwork "combinacion" with the uploaded "trascender_hacia_la_luz" image.
 - [x] Replace the previous artwork in the editorial PDF with the current "Trascender hacia la luz" image, verify all pages and update the Contact download.
 - [x] Remove the obsolete About-page image from the PDF, preserve the text-only layout and verify the revised download.
+- [x] Replace the homepage disciplines line with the artist's opening statement and rebalance the header layout.

@@ -70,7 +70,6 @@ function Index() {
           <div className="fade-in order-2 lg:order-1">
             <h1 className="font-display text-5xl font-light leading-none md:text-7xl">{artist.name}</h1>
             <p className="label-caps mt-6 text-ink-foreground">{artist.role}</p>
-            <p className="label-caps mt-3 text-ink-muted">{artist.disciplines}</p>
             <a href="#works" className="label-caps mt-12 inline-block border-b border-ink-muted pb-1 transition-colors hover:border-ink-foreground">
               View Selected Works
             </a>
@@ -91,6 +90,19 @@ function Index() {
           </button>
         </div>
       </header>
+
+      {/* OPENING STATEMENT */}
+      <section className="bg-ink px-6 pb-24 pt-16 text-ink-foreground md:px-12 md:pb-32 md:pt-20">
+        <div className="mx-auto max-w-3xl">
+          <span className="label-caps text-ink-muted">Statement</span>
+          <p className="font-display mt-8 text-2xl font-light leading-snug md:text-3xl">{artist.statement[0]}</p>
+          {artist.statement.slice(1).map((line) => (
+            <p key={line} className="font-display mt-5 text-xl font-light leading-relaxed text-ink-foreground/80 md:text-2xl">
+              {line}
+            </p>
+          ))}
+        </div>
+      </section>
 
       {/* SELECTED WORKS */}
       <main>
