@@ -94,13 +94,9 @@ function Index() {
       {/* OPENING STATEMENT */}
       <section className="bg-ink px-6 pb-24 pt-16 text-ink-foreground md:px-12 md:pb-32 md:pt-20">
         <div className="mx-auto max-w-3xl">
-          <span className="label-caps text-ink-muted">Statement</span>
-          <p className="font-display mt-8 text-2xl font-light leading-snug md:text-3xl">{artist.statement[0]}</p>
-          {artist.statement.slice(1).map((line) => (
-            <p key={line} className="font-display mt-5 text-xl font-light leading-relaxed text-ink-foreground/80 md:text-2xl">
-              {line}
-            </p>
-          ))}
+          <p className="font-display text-base font-light leading-relaxed md:text-lg">
+            {artist.statement.join(" ")}
+          </p>
         </div>
       </section>
 
