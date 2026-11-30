@@ -20,6 +20,11 @@ export function GalleryNav() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link to="/about" className="label-caps pb-1 text-muted-foreground hover:text-foreground" activeProps={{ className: "border-b border-foreground text-foreground" }}>
+              About
+            </Link>
+          </li>
         </ul>
       </nav>
     </header>

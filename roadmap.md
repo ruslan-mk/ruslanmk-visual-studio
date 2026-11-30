@@ -1,3 +1,4 @@
+- [x] Move About to a separate page, update navigation and verify desktop/mobile access.
 - [x] Synchronize the editorial PDF with current website content, preserving page order and navigation.
 - [x] Inspect every PDF page and update the Contact download to the verified version.
 - [x] Replace the Selected Works artwork "combinacion" with the uploaded "trascender_hacia_la_luz" image.

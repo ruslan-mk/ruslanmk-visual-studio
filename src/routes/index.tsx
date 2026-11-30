@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 
 const NAV = [
   { href: "#works", label: "Works" },
-  { href: "#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -53,9 +53,15 @@ function Index() {
           <ul className="flex gap-6 md:gap-10">
             {NAV.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="label-caps text-ink-muted transition-colors hover:text-ink-foreground">
-                  {n.label}
-                </a>
+                {n.href === "/about" ? (
+                  <Link to="/about" className="label-caps text-ink-muted transition-colors hover:text-ink-foreground">
+                    {n.label}
+                  </Link>
+                ) : (
+                  <a href={n.href} className="label-caps text-ink-muted transition-colors hover:text-ink-foreground">
+                    {n.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -116,23 +122,6 @@ function Index() {
           </div>
         </section>
 
-        {/* ABOUT + MEDIA */}
-        <section id="about" className="border-t border-border px-6 py-24 md:px-12 md:py-32">
-          <div className="mx-auto max-w-6xl">
-            <p className="label-caps w-fit text-muted-foreground">About the Artist</p>
-            <div className="mt-6 min-w-0 max-w-2xl">
-              <h2 className="font-display text-4xl font-light md:text-5xl">{artist.name}</h2>
-              <p className="mt-6 font-display text-xl leading-relaxed">{artist.bio}</p>
-              <p className="label-caps mt-8 leading-loose md:mt-10">{artist.specialties}</p>
-              {artist.software.length > 0 && (
-                <div className="mt-10">
-                  <p className="label-caps text-muted-foreground">Software</p>
-                  <p className="mt-3 font-display text-lg">{artist.software.join(" · ")}</p>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* CONTACT */}
