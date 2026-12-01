@@ -5,3 +5,5 @@
 - [x] Replace the previous artwork in the editorial PDF with the current "Trascender hacia la luz" image, verify all pages and update the Contact download.
 - [x] Remove the obsolete About-page image from the PDF, preserve the text-only layout and verify the revised download.
 - [x] Replace the homepage disciplines line with the artist's opening statement and rebalance the header layout.
+- [x] Add and verify the Contact form below existing contact links on desktop/mobile, including a real test submission.
+- [ ] Confirm email delivery after the owner clicks FormSubmit's activation email; blocked on owner activation and inbox confirmation.
