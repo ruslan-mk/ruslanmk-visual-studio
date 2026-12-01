@@ -4,7 +4,6 @@ import { artworks, closingArtwork, filters, heroArtwork, type Artwork } from "@/
 import { artist, isPlaceholder } from "@/content/artist";
 import { Lightbox } from "@/components/Lightbox";
 import { Gallery } from "@/components/Gallery";
-import { ContactForm } from "@/components/ContactForm";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import portfolioPdf from "@/assets/Coleccion_disponible_arte_ruslan_mk.pdf.asset.json";
@@ -166,7 +165,6 @@ function Index() {
                 Download available catalog
               </a>
             </Button>
-            <ContactForm />
           </div>
           <button onClick={() => openAll(closingArtwork)} aria-label="Open artwork in full view" className="flex justify-center">
             <img
