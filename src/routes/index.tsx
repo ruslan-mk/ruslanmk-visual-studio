@@ -6,7 +6,7 @@ import { Lightbox } from "@/components/Lightbox";
 import { Gallery } from "@/components/Gallery";
 import { ContactForm } from "@/components/ContactForm";
 import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
+import { Download, Globe, Instagram, Mail } from "lucide-react";
 import portfolioPdf from "@/assets/Coleccion_disponible_arte_ruslan_mk.pdf.asset.json";
 
 const TITLE = "RUSLAN MK — Painting, Drawing & Digital Art Portfolio";
@@ -141,7 +141,13 @@ function Index() {
             <h2 className="mt-6 font-display text-4xl font-light md:text-6xl">{artist.name}</h2>
             <p className="label-caps mt-4">{artist.role}</p>
             <ul className="mt-12 space-y-4 font-display text-xl">
-              <li><ContactLink value={artist.email} href={`mailto:${artist.email}`} /></li>
+              <li>
+                <ContactLink
+                  value={artist.email}
+                  href={`mailto:${artist.email}`}
+                  icon={<Mail className="h-5 w-5 shrink-0" strokeWidth={1.5} />}
+                />
+              </li>
               <li>
                 <a
                   href={artist.whatsappUrl}
@@ -153,8 +159,20 @@ function Index() {
                   <span>Contact on WhatsApp</span>
                 </a>
               </li>
-              <li><ContactLink value={artist.portfolioUrl} href={artist.portfolioUrl} /></li>
-              <li><ContactLink value={artist.profileLabel} href={artist.profileUrl} /></li>
+              <li>
+                <ContactLink
+                  value={artist.portfolioUrl}
+                  href={artist.portfolioUrl}
+                  icon={<Globe className="h-5 w-5 shrink-0" strokeWidth={1.5} />}
+                />
+              </li>
+              <li>
+                <ContactLink
+                  value={artist.profileLabel}
+                  href={artist.profileUrl}
+                  icon={<Instagram className="h-5 w-5 shrink-0" strokeWidth={1.5} />}
+                />
+              </li>
             </ul>
             <Button
               asChild
@@ -203,13 +221,19 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-function ContactLink({ value, href }: { value: string; href: string }) {
+function ContactLink({ value, href, icon }: { value: string; href: string; icon?: React.ReactNode }) {
   if (isPlaceholder(value) || !href || isPlaceholder(href.replace("mailto:", ""))) {
     return <span className="text-ink-muted">{value}</span>;
   }
   return (
-    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="border-b border-ink-muted pb-0.5 hover:border-ink-foreground">
-      {value}
+    <a
+      href={href}
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel="noreferrer"
+      className="inline-flex min-w-0 items-center gap-3 border-b border-ink-muted pb-0.5 hover:border-ink-foreground"
+    >
+      {icon}
+      <span className="min-w-0 break-all">{value}</span>
     </a>
   );
 }
