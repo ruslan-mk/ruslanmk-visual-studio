@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Artwork } from "@/content/artworks";
+import { artist } from "@/content/artist";
 
 type Props = {
   items: Artwork[];
@@ -10,6 +11,10 @@ type Props = {
 
 export function Lightbox({ items, index, onClose, onChange }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const firstItemRef = useRef<HTMLAnchorElement>(null);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
   const open = index !== null;
 
   useEffect(() => {
@@ -18,6 +23,10 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
     closeRef.current?.focus();
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && inquiryOpen) {
+        setInquiryOpen(false);
+        return;
+      }
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") onChange(((index ?? 0) + 1) % items.length);
       if (e.key === "ArrowLeft") onChange(((index ?? 0) - 1 + items.length) % items.length);
@@ -28,7 +37,23 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
       document.body.style.overflow = "";
       prevFocus?.focus();
     };
-  }, [open, index, items.length, onClose, onChange]);
+  }, [open, index, items.length, onClose, onChange, inquiryOpen]);
+
+  useEffect(() => {
+    if (!inquiryOpen) return;
+    firstItemRef.current?.focus();
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (menuRef.current?.contains(target) || triggerRef.current?.contains(target)) return;
+      setInquiryOpen(false);
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => window.removeEventListener("pointerdown", onPointerDown);
+  }, [inquiryOpen]);
+
+  useEffect(() => {
+    if (!open) setInquiryOpen(false);
+  }, [open]);
 
   if (index === null) return null;
   const art = items[index];
@@ -56,7 +81,7 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
           Close ✕
         </button>
       </div>
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4 md:px-20">
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-36 md:px-20 md:pb-44">
         <img
           key={art.id}
           src={art.src}
@@ -91,8 +116,55 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
           </>
         )}
       </div>
-      <div className="label-caps min-h-10 px-5 pb-5 text-center text-ink-muted">
-        {meta || art.categories.join(" · ")}
+      <div className="flex min-h-10 flex-col items-center gap-3 px-5 pb-5 text-center">
+        <span className="label-caps text-ink-muted">{meta || art.categories.join(" · ")}</span>
+        <div className="relative">
+          <button
+            ref={triggerRef}
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded={inquiryOpen}
+            onClick={(e) => {
+              e.stopPropagation();
+              setInquiryOpen((v) => !v);
+            }}
+            className="label-caps border border-ink-muted/40 px-4 py-2 text-ink-foreground transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-1"
+          >
+            Purchase Inquire
+            <span aria-hidden="true" className="ml-2 text-[0.7em]">
+              {inquiryOpen ? "▴" : "▾"}
+            </span>
+          </button>
+          {inquiryOpen && (
+            <div
+              ref={menuRef}
+              role="menu"
+              aria-label="Purchase inquiry options"
+              onClick={(e) => e.stopPropagation()}
+              className="absolute bottom-full left-1/2 mb-3 w-max max-w-[80vw] -translate-x-1/2 border border-ink-muted/30 bg-ink px-5 py-3"
+            >
+              <a
+                ref={firstItemRef}
+                role="menuitem"
+                href={artist.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setInquiryOpen(false)}
+                className="label-caps block whitespace-nowrap py-2 text-ink-foreground transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-1"
+              >
+                WhatsApp
+              </a>
+              <a
+                role="menuitem"
+                href={`mailto:${artist.email}`}
+                onClick={() => setInquiryOpen(false)}
+                className="label-caps block break-all py-2 text-ink-foreground transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-1"
+              >
+                {artist.email}
+              </a>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
