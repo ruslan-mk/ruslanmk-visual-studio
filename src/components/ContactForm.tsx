@@ -45,7 +45,7 @@ export function ContactForm() {
 
   return (
     <section aria-labelledby="contact-form-title" className="mt-16 border-t border-ink-muted/40 pt-10">
-      <h3 id="contact-form-title" className="font-display text-3xl font-light">Tell Me What You Think</h3>
+      <h3 id="contact-form-title" className="font-display text-3xl font-light">Share your thoughts</h3>
       <form onSubmit={submit} className="mt-8 space-y-6" aria-busy={sending}>
         <fieldset disabled={sending} className="space-y-6">
           <div className="grid gap-6 sm:grid-cols-2">
