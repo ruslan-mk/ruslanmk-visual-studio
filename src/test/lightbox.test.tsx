@@ -1,0 +1,48 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { Lightbox } from "@/components/Lightbox";
+import { artworks } from "@/content/artworks";
+
+const noop = () => undefined;
+
+describe("Artwork lightbox", () => {
+  it("increases the zoom in visible steps and resets it to 100%", () => {
+    render(<Lightbox items={artworks} index={0} onClose={noop} onChange={noop} />);
+
+    expect(screen.getByLabelText("Zoom level")).toHaveTextContent("100%");
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+    expect(screen.getByLabelText("Zoom level")).toHaveTextContent("150%");
+    fireEvent.click(screen.getByRole("button", { name: "Reset zoom" }));
+    expect(screen.getByLabelText("Zoom level")).toHaveTextContent("100%");
+  });
+
+  it("places Purchase Inquire after the artwork and reveals both contact options", () => {
+    render(<Lightbox items={artworks} index={0} onClose={noop} onChange={noop} />);
+
+    const image = screen.getByRole("img", { name: artworks[0]!.alt });
+    const inquiry = screen.getByRole("button", { name: /Purchase Inquire/i });
+    expect(image.compareDocumentPosition(inquiry) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    fireEvent.click(inquiry);
+    expect(screen.getByRole("menuitem", { name: "WhatsApp" })).toHaveAttribute(
+      "href",
+      "https://wa.me/5511940593016",
+    );
+    expect(screen.getByRole("menuitem", { name: "lanradarte@gmail.com" })).toHaveAttribute(
+      "href",
+      "mailto:lanradarte@gmail.com",
+    );
+  });
+
+  it("returns to 100% when another artwork opens", () => {
+    const onChange = vi.fn();
+    const { rerender } = render(
+      <Lightbox items={artworks} index={0} onClose={noop} onChange={onChange} />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+    rerender(<Lightbox items={artworks} index={1} onClose={noop} onChange={onChange} />);
+
+    expect(screen.getByLabelText("Zoom level")).toHaveTextContent("100%");
+  });
+});

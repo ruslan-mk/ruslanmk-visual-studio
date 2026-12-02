@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Minus, Plus, RotateCcw } from "lucide-react";
 import type { Artwork } from "@/content/artworks";
 import { artist } from "@/content/artist";
 
@@ -9,12 +10,20 @@ type Props = {
   onChange: (i: number) => void;
 };
 
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
+const ZOOM_STEP = 0.5;
+
 export function Lightbox({ items, index, onClose, onChange }: Props) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const firstItemRef = useRef<HTMLAnchorElement>(null);
   const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [zoom, setZoom] = useState(MIN_ZOOM);
+  const [stageSize, setStageSize] = useState({ width: 0, height: 0 });
   const open = index !== null;
 
   useEffect(() => {
@@ -30,6 +39,15 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") onChange(((index ?? 0) + 1) % items.length);
       if (e.key === "ArrowLeft") onChange(((index ?? 0) - 1 + items.length) % items.length);
+      if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        setZoom((value) => Math.min(MAX_ZOOM, value + ZOOM_STEP));
+      }
+      if (e.key === "-") {
+        e.preventDefault();
+        setZoom((value) => Math.max(MIN_ZOOM, value - ZOOM_STEP));
+      }
+      if (e.key === "0") setZoom(MIN_ZOOM);
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -52,45 +70,129 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
   }, [inquiryOpen]);
 
   useEffect(() => {
-    if (!open) setInquiryOpen(false);
-  }, [open]);
+    setInquiryOpen(false);
+    setZoom(MIN_ZOOM);
+    dialogRef.current?.scrollTo?.({ top: 0 });
+    stageRef.current?.scrollTo?.({ top: 0, left: 0 });
+  }, [index]);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const stage = stageRef.current;
+    if (!stage) return;
+    const updateSize = () => {
+      setStageSize({ width: stage.clientWidth, height: stage.clientHeight });
+    };
+    updateSize();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", updateSize);
+      return () => window.removeEventListener("resize", updateSize);
+    }
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [open, index]);
 
   if (index === null) return null;
   const art = items[index];
   if (!art) return null;
   const meta = [art.title, art.technique, art.year].filter(Boolean).join(" · ");
 
+  const horizontalSpace = stageSize.width >= 768 ? 128 : 32;
+  const availableWidth = Math.max(0, stageSize.width - horizontalSpace);
+  const availableHeight = Math.max(0, stageSize.height - 32);
+  const ratio = art.width / art.height;
+  const fittedWidth = Math.min(availableWidth, availableHeight * ratio);
+  const fittedHeight = fittedWidth / ratio;
+  const displayWidth = fittedWidth * zoom;
+  const displayHeight = fittedHeight * zoom;
+  const hasDimensions = displayWidth > 0 && displayHeight > 0;
+
+  const changeZoom = (next: number) => {
+    setZoom(Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, next)));
+  };
+
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={art.title ?? art.alt}
-      className="fade-in fixed inset-0 z-50 flex flex-col bg-ink text-ink-foreground"
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-ink text-ink-foreground"
       onClick={onClose}
     >
-      <div className="flex items-center justify-between px-5 py-4 md:px-8">
-        <span className="label-caps text-ink-muted">
+      <div
+        className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 bg-ink px-3 md:px-8"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <span className="label-caps shrink-0 text-ink-muted">
           {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </span>
+        <div className="flex items-center gap-1" aria-label="Artwork zoom controls">
+          <button
+            type="button"
+            aria-label="Zoom out"
+            disabled={zoom <= MIN_ZOOM}
+            onClick={() => changeZoom(zoom - ZOOM_STEP)}
+            className="p-2 text-ink-foreground transition-opacity hover:opacity-60 disabled:cursor-default disabled:opacity-25 focus-visible:outline focus-visible:outline-1"
+          >
+            <Minus aria-hidden="true" className="size-4" strokeWidth={1.5} />
+          </button>
+          <output aria-live="polite" aria-label="Zoom level" className="label-caps w-14 text-center">
+            {Math.round(zoom * 100)}%
+          </output>
+          <button
+            type="button"
+            aria-label="Zoom in"
+            disabled={zoom >= MAX_ZOOM}
+            onClick={() => changeZoom(zoom + ZOOM_STEP)}
+            className="p-2 text-ink-foreground transition-opacity hover:opacity-60 disabled:cursor-default disabled:opacity-25 focus-visible:outline focus-visible:outline-1"
+          >
+            <Plus aria-hidden="true" className="size-4" strokeWidth={1.5} />
+          </button>
+          <button
+            type="button"
+            aria-label="Reset zoom"
+            disabled={zoom === MIN_ZOOM}
+            onClick={() => changeZoom(MIN_ZOOM)}
+            className="p-2 text-ink-foreground transition-opacity hover:opacity-60 disabled:cursor-default disabled:opacity-25 focus-visible:outline focus-visible:outline-1"
+          >
+            <RotateCcw aria-hidden="true" className="size-4" strokeWidth={1.5} />
+          </button>
+        </div>
         <button
           ref={closeRef}
           onClick={onClose}
-          className="label-caps p-2 text-ink-foreground transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-1"
+          className="label-caps shrink-0 p-2 text-ink-foreground transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-1"
           aria-label="Close"
         >
           Close ✕
         </button>
       </div>
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-36 md:px-20 md:pb-44">
-        <img
-          key={art.id}
-          src={art.src}
-          alt={art.alt}
-          width={art.width}
-          height={art.height}
-          onClick={(e) => e.stopPropagation()}
-          className="fade-in max-h-full max-w-full object-contain"
-        />
+
+      <div className="relative h-[calc(100dvh-3.5rem)] min-h-[360px] w-full" onClick={(e) => e.stopPropagation()}>
+        <div ref={stageRef} className="h-full w-full overflow-auto overscroll-contain">
+          <div className="flex min-h-full w-max min-w-full items-center justify-center px-4 py-4 md:px-16">
+            <img
+              key={art.id}
+              src={art.src}
+              alt={art.alt}
+              width={art.width}
+              height={art.height}
+              draggable={false}
+              onDoubleClick={() => changeZoom(zoom === MIN_ZOOM ? 2 : MIN_ZOOM)}
+              title={zoom === MIN_ZOOM ? "Double-click to zoom in" : "Double-click to reset zoom"}
+              style={
+                hasDimensions
+                  ? { width: `${displayWidth}px`, height: `${displayHeight}px` }
+                  : { width: "100%", height: "auto" }
+              }
+              className={`fade-in m-auto max-w-none shrink-0 select-none object-contain ${
+                zoom === MIN_ZOOM ? "cursor-zoom-in" : "cursor-zoom-out"
+              }`}
+            />
+          </div>
+        </div>
         {items.length > 1 && (
           <>
             <button
@@ -99,7 +201,7 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
                 e.stopPropagation();
                 onChange((index - 1 + items.length) % items.length);
               }}
-              className="absolute left-0 top-1/2 -translate-y-1/2 px-3 py-8 font-display text-4xl text-ink-muted transition-colors hover:text-ink-foreground md:px-6"
+              className="absolute left-0 top-1/2 z-10 -translate-y-1/2 bg-ink/70 px-3 py-8 font-display text-4xl text-ink-muted transition-colors hover:text-ink-foreground md:px-6"
             >
               ‹
             </button>
@@ -109,25 +211,26 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
                 e.stopPropagation();
                 onChange((index + 1) % items.length);
               }}
-              className="absolute right-0 top-1/2 -translate-y-1/2 px-3 py-8 font-display text-4xl text-ink-muted transition-colors hover:text-ink-foreground md:px-6"
+              className="absolute right-0 top-1/2 z-10 -translate-y-1/2 bg-ink/70 px-3 py-8 font-display text-4xl text-ink-muted transition-colors hover:text-ink-foreground md:px-6"
             >
               ›
             </button>
           </>
         )}
       </div>
-      <div className="flex min-h-10 flex-col items-center gap-3 px-5 pb-5 text-center">
+
+      <div
+        className="relative z-20 flex flex-col items-center gap-4 bg-ink px-5 py-8 text-center"
+        onClick={(e) => e.stopPropagation()}
+      >
         <span className="label-caps text-ink-muted">{meta || art.categories.join(" · ")}</span>
-        <div className="relative">
+        <div className="flex flex-col items-center">
           <button
             ref={triggerRef}
             type="button"
             aria-haspopup="menu"
             aria-expanded={inquiryOpen}
-            onClick={(e) => {
-              e.stopPropagation();
-              setInquiryOpen((v) => !v);
-            }}
+            onClick={() => setInquiryOpen((value) => !value)}
             className="label-caps border border-ink-muted/40 px-4 py-2 text-ink-foreground transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-1"
           >
             Purchase Inquire
@@ -140,8 +243,7 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
               ref={menuRef}
               role="menu"
               aria-label="Purchase inquiry options"
-              onClick={(e) => e.stopPropagation()}
-              className="absolute bottom-full left-1/2 mb-3 w-max max-w-[80vw] -translate-x-1/2 border border-ink-muted/30 bg-ink px-5 py-3"
+              className="mt-3 w-max max-w-[calc(100vw-2.5rem)] border border-ink-muted/30 bg-ink px-5 py-3"
             >
               <a
                 ref={firstItemRef}
