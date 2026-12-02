@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GalleryFooter, GalleryNav } from "@/components/GalleryNav";
 import { artist } from "@/content/artist";
+import portrait from "@/assets/yo_sitio.jpg.asset.json";
 
 const TITLE = "About the Artist — RUSLAN MK";
 const DESC = "Discover RUSLAN MK's artistic background and specialties in traditional painting, drawing and digital art.";
@@ -31,6 +32,14 @@ function About() {
           <div className="mt-6 min-w-0 max-w-2xl">
             <h1 className="font-display text-4xl font-light md:text-5xl">{artist.name}</h1>
             <p className="mt-6 font-display text-xl leading-relaxed">{artist.bio}</p>
+            <img
+              src={portrait.url}
+              alt="Portrait of the artist"
+              width={400}
+              height={444}
+              loading="lazy"
+              className="mt-10 block h-auto w-full max-w-[400px] object-contain"
+            />
             {artist.software.length > 0 && (
               <div className="mt-10">
                 <p className="label-caps text-muted-foreground">Software</p>
