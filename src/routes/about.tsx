@@ -35,10 +35,10 @@ function About() {
             <img
               src={portrait.url}
               alt="Portrait of the artist"
-              width={400}
-              height={444}
+              width={200}
+              height={222}
               loading="lazy"
-              className="mt-10 block h-auto w-full max-w-[400px] object-contain"
+              className="mt-10 block h-auto w-full max-w-[200px] object-contain"
             />
             {artist.software.length > 0 && (
               <div className="mt-10">
