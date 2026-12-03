@@ -180,6 +180,7 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
               width={art.width}
               height={art.height}
               draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
               onDoubleClick={() => changeZoom(zoom === MIN_ZOOM ? 2 : MIN_ZOOM)}
               title={zoom === MIN_ZOOM ? "Double-click to zoom in" : "Double-click to reset zoom"}
               style={

@@ -34,6 +34,16 @@ describe("Artwork lightbox", () => {
     );
   });
 
+  it("blocks the browser save menu when the opened artwork is right-clicked", () => {
+    render(<Lightbox items={artworks} index={0} onClose={noop} onChange={noop} />);
+
+    const image = screen.getByRole("img", { name: artworks[0]!.alt });
+    const event = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+    image.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+  });
+
   it("returns to 100% when another artwork opens", () => {
     const onChange = vi.fn();
     const { rerender } = render(
