@@ -11,7 +11,7 @@ type Props = {
 };
 
 const MIN_ZOOM = 1;
-const MAX_ZOOM = 4;
+const MAX_ZOOM = 3;
 const ZOOM_STEP = 0.5;
 
 export function Lightbox({ items, index, onClose, onChange }: Props) {

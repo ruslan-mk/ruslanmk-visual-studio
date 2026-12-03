@@ -16,6 +16,16 @@ describe("Artwork lightbox", () => {
     expect(screen.getByLabelText("Zoom level")).toHaveTextContent("100%");
   });
 
+  it("stops zooming in at 300%", () => {
+    render(<Lightbox items={artworks} index={0} onClose={noop} onChange={noop} />);
+
+    const zoomIn = screen.getByRole("button", { name: "Zoom in" });
+    for (let step = 0; step < 6; step += 1) fireEvent.click(zoomIn);
+
+    expect(screen.getByLabelText("Zoom level")).toHaveTextContent("300%");
+    expect(zoomIn).toBeDisabled();
+  });
+
   it("places Purchase Inquire after the artwork and reveals both contact options", () => {
     render(<Lightbox items={artworks} index={0} onClose={noop} onChange={noop} />);
 
