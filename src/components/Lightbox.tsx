@@ -118,7 +118,7 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label={art.title ?? art.alt}
-      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-ink text-ink-foreground"
+      className="fixed inset-0 z-50 overflow-y-auto bg-ink text-ink-foreground"
       onClick={onClose}
     >
       <div
@@ -171,7 +171,10 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
       </div>
 
       <div className="relative h-[calc(100dvh-3.5rem)] min-h-[360px] w-full" onClick={(e) => e.stopPropagation()}>
-        <div ref={stageRef} className="h-full w-full overflow-auto overscroll-contain">
+        <div
+          ref={stageRef}
+          className={`h-full w-full ${zoom === MIN_ZOOM ? "overflow-hidden" : "overflow-auto"}`}
+        >
           <div className="flex min-h-full w-max min-w-full items-center justify-center px-4 py-4 md:px-16">
             <img
               key={art.id}
