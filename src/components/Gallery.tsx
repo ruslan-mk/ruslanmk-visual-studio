@@ -15,9 +15,9 @@ export function toRows(items: Artwork[]) {
   return rows;
 }
 
-type Props = { items: Artwork[]; onOpen: (index: number) => void };
+type Props = { items: Artwork[]; onOpen: (index: number) => void; protectImages?: boolean };
 
-function Tile({ art, idx, onOpen }: { art: Artwork; idx: number; onOpen: (i: number) => void }) {
+function Tile({ art, idx, onOpen, protectImages }: { art: Artwork; idx: number; onOpen: (i: number) => void; protectImages: boolean }) {
   return (
     <figure className="fade-in w-full">
       <button onClick={() => onOpen(idx)} className="group block w-full overflow-hidden" aria-label={`View ${art.title ?? art.alt} full size`}>
@@ -27,7 +27,9 @@ function Tile({ art, idx, onOpen }: { art: Artwork; idx: number; onOpen: (i: num
           width={art.width}
           height={art.height}
           loading="lazy"
-          className="aspect-square w-full bg-muted object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          draggable={protectImages ? false : undefined}
+          onContextMenu={protectImages ? (event) => event.preventDefault() : undefined}
+          className={`aspect-square w-full bg-muted object-cover transition-transform duration-700 group-hover:scale-[1.03]${protectImages ? " select-none" : ""}`}
         />
       </button>
       <figcaption className="label-caps mt-3 flex justify-between gap-4 text-muted-foreground">
@@ -38,7 +40,7 @@ function Tile({ art, idx, onOpen }: { art: Artwork; idx: number; onOpen: (i: num
   );
 }
 
-export function Gallery({ items, onOpen }: Props) {
+export function Gallery({ items, onOpen, protectImages = false }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
 
@@ -78,18 +80,18 @@ export function Gallery({ items, onOpen }: Props) {
     <div ref={ref} className="mx-auto max-w-6xl">
       <div className="flex flex-col gap-16 md:hidden">
         {items.map((art, i) => (
-          <Tile key={art.id} art={art} idx={i} onOpen={onOpen} />
+          <Tile key={art.id} art={art} idx={i} onOpen={onOpen} protectImages={protectImages} />
         ))}
       </div>
       <div className="hidden grid-cols-2 gap-12 md:grid lg:gap-20">
         <div className="flex flex-col gap-20 lg:gap-28">
           {left.map((art) => (
-            <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} />
+            <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} protectImages={protectImages} />
           ))}
         </div>
         <div className="flex flex-col gap-20 will-change-transform lg:gap-28" style={{ transform: `translate3d(0, ${shift}px, 0)` }}>
           {right.map((art) => (
-            <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} />
+            <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} protectImages={protectImages} />
           ))}
         </div>
       </div>

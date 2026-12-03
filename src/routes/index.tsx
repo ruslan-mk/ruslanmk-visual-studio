@@ -123,7 +123,7 @@ function Index() {
             </div>
           </div>
 
-          <Gallery items={visible} onOpen={(i) => { setLbList(visible); setOpen(i); }} />
+          <Gallery items={visible} protectImages onOpen={(i) => { setLbList(visible); setOpen(i); }} />
           <div className="mx-auto mt-24 max-w-6xl text-center">
             <Link to="/works" className="label-caps border-b border-muted-foreground pb-1 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground">
               View all galleries
