@@ -40,6 +40,14 @@ function About() {
               loading="lazy"
               className="mt-10 block h-auto w-full max-w-[150px] object-contain"
             />
+            <a
+              href="https://ruslanmk.crevado.com/about-me"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label-caps mt-8 inline-flex w-fit items-center border-b border-border pb-1 text-foreground transition-colors hover:border-foreground"
+            >
+              More info
+            </a>
             {artist.software.length > 0 && (
               <div className="mt-10">
                 <p className="label-caps text-muted-foreground">Software</p>

@@ -7,3 +7,4 @@
 - [x] Replace the homepage disciplines line with the artist's opening statement and rebalance the header layout.
 - [x] Add and verify the Contact form below existing contact links on desktop/mobile, including a real test submission.
 - [ ] Confirm email delivery after the owner clicks FormSubmit's activation email; blocked on owner activation and inbox confirmation.
+- [ ] Add a "More info" button below the About-page portrait linking to https://ruslanmk.crevado.com/about-me and verify desktop/mobile.
