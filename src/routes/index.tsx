@@ -85,8 +85,10 @@ function Index() {
               alt={heroArtwork.alt}
               width={heroArtwork.width}
               height={heroArtwork.height}
-              className="fade-in h-auto max-h-[78svh] w-auto max-w-full object-contain"
+              className="fade-in h-auto max-h-[78svh] w-auto max-w-full object-contain select-none"
               fetchPriority="high"
+              draggable={false}
+              onContextMenu={(event) => event.preventDefault()}
             />
           </button>
         </div>
