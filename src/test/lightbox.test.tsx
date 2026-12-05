@@ -65,4 +65,14 @@ describe("Artwork lightbox", () => {
 
     expect(screen.getByLabelText("Zoom level")).toHaveTextContent("100%");
   });
+
+  it("shows medium and dimensions, and no dimensions on digital works", () => {
+    const { rerender } = render(<Lightbox items={artworks} index={0} onClose={noop} onChange={noop} />);
+    expect(screen.getByText("Medium: Acrylic and oil on canvas")).toBeInTheDocument();
+    expect(screen.getByText("Dimensions: 80 × 60 cm")).toBeInTheDocument();
+    const digital = artworks.findIndex((a) => a.id === "instrumento");
+    rerender(<Lightbox items={artworks} index={digital} onClose={noop} onChange={noop} />);
+    expect(screen.getByText("Medium: Digital print")).toBeInTheDocument();
+    expect(screen.queryByText(/Dimensions:/)).toBeNull();
+  });
 });

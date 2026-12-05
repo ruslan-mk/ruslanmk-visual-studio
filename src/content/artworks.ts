@@ -51,6 +51,8 @@ export type Artwork = {
   /** Optional short description. Fill in only if confirmed. */
   description?: string;
   year?: string;
+  /** Physical size, owner-confirmed; never set on digital works. */
+  dimensions?: string;
   /** Original filename, kept for reference. */
   file: string;
 };
@@ -59,6 +61,8 @@ export const artworks: Artwork[] = [
   {
     id: "expresionista",
     title: "En mi burbuja de sabiduría (In My Bubble of Wisdom)",
+    technique: "Acrylic and oil on canvas",
+    dimensions: "80 × 60 cm",
     src: expresionista.url,
     width: 1980,
     height: 1483,
@@ -69,6 +73,8 @@ export const artworks: Artwork[] = [
   {
     id: "tecnica-2",
     title: "Donde nace la fuerza (Where Strength Is Born)",
+    technique: "Acrylic on canvas",
+    dimensions: "60 × 80 cm",
     src: tecnica2.url,
     width: 1449,
     height: 2000,
@@ -79,6 +85,8 @@ export const artworks: Artwork[] = [
   {
     id: "plumilla",
     title: "Conexión entre las antípodas (Connection Between the Antipodes)",
+    technique: "Ink on cardstock",
+    dimensions: "34 × 48 cm",
     src: plumilla.url,
     width: 1398,
     height: 1920,
@@ -89,6 +97,7 @@ export const artworks: Artwork[] = [
   {
     id: "retrato-digital",
     title: "Emoción pura 01 (Pure Emotion 01)",
+    technique: "Acrylic / mixed media on canvas",
     src: retratoDigital.url,
     width: 1920,
     height: 1286,
@@ -99,6 +108,7 @@ export const artworks: Artwork[] = [
   {
     id: "surrealista",
     title: "Portal de acceso hacia lo prometido (Gateway to What Was Promised)",
+    technique: "Oil on canvas",
     src: surrealista.url,
     width: 1920,
     height: 1449,
@@ -109,6 +119,7 @@ export const artworks: Artwork[] = [
   {
     id: "instrumento",
     title: "Instrumento espiritual (Spiritual Instrument)",
+    technique: "Digital print",
     src: instrumento.url,
     width: 1273,
     height: 1959,
@@ -119,6 +130,8 @@ export const artworks: Artwork[] = [
   {
     id: "tecnica-6",
     title: "Romperse es liberar la propia esencia (To Break Is to Release One’s Essence)",
+    technique: "Acrylic on canvas",
+    dimensions: "80 × 60 cm",
     src: tecnica6.url,
     width: 2000,
     height: 1590,
@@ -129,6 +142,8 @@ export const artworks: Artwork[] = [
   {
     id: "combinacion",
     title: "Trascender hacia la luz (Transcending Toward the Light)",
+    technique: "Acrylic on canvas",
+    dimensions: "100 × 80 cm",
     src: combinacion.url,
     width: 1920,
     height: 1536,
@@ -139,6 +154,8 @@ export const artworks: Artwork[] = [
   {
     id: "estilo-creativo",
     title: "Los turistas verdes (The Green Tourists)",
+    technique: "Acrylic on canvas",
+    dimensions: "100 × 80 cm",
     src: estiloCreativo.url,
     width: 1077,
     height: 847,
@@ -149,6 +166,8 @@ export const artworks: Artwork[] = [
   {
     id: "tecnica",
     title: "Cada pedazo menos es un pedazo más (Each Piece Less Is a Piece More)",
+    technique: "Acrylic on canvas",
+    dimensions: "55 × 80 cm",
     src: tecnica.url,
     width: 1280,
     height: 2000,
@@ -159,6 +178,8 @@ export const artworks: Artwork[] = [
   {
     id: "tecnica-5",
     title: "Erupción de sentimientos reprimidos (Eruption of Repressed Feelings)",
+    technique: "Acrylic on canvas",
+    dimensions: "135 × 95 cm",
     src: tecnica5.url,
     width: 2000,
     height: 1421,
@@ -169,6 +190,7 @@ export const artworks: Artwork[] = [
   {
     id: "arte-digital-2d",
     title: "Ni patria ni muerte (Neither Homeland nor Death)",
+    technique: "Acrylic on canvas",
     src: arteDigital2d.url,
     width: 1920,
     height: 1187,
@@ -179,6 +201,8 @@ export const artworks: Artwork[] = [
   {
     id: "tecnica-4",
     title: "Corazón fragmentado (Fragmented Heart)",
+    technique: "Acrylic on canvas",
+    dimensions: "80 × 56 cm",
     src: tecnica4.url,
     width: 1087,
     height: 700,
@@ -189,6 +213,7 @@ export const artworks: Artwork[] = [
   {
     id: "ratio-3x2",
     title: "Pudor adulterado (Adulterated Modesty)",
+    technique: "Digital print",
     src: ratio3x2.url,
     width: 2000,
     height: 1333,

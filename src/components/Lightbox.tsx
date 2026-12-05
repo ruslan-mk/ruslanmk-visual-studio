@@ -96,7 +96,7 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
   if (index === null) return null;
   const art = items[index];
   if (!art) return null;
-  const meta = [art.title, art.technique, art.year].filter(Boolean).join(" · ");
+  const meta = [art.title, art.year].filter(Boolean).join(" · ");
 
   const horizontalSpace = stageSize.width >= 768 ? 128 : 32;
   const availableWidth = Math.max(0, stageSize.width - horizontalSpace);
@@ -227,7 +227,15 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
         className="relative z-20 flex flex-col items-center gap-4 bg-ink px-5 py-8 text-center"
         onClick={(e) => e.stopPropagation()}
       >
-        <span className="label-caps text-ink-muted">{meta || art.categories.join(" · ")}</span>
+        <div className="flex flex-col items-center gap-1">
+          <span className="label-caps text-ink-muted">{meta || art.categories.join(" · ")}</span>
+          {art.technique && (
+            <span className="label-caps text-ink-muted/80">Medium: {art.technique}</span>
+          )}
+          {art.dimensions && (
+            <span className="label-caps text-ink-muted/80">Dimensions: {art.dimensions}</span>
+          )}
+        </div>
         <div className="flex flex-col items-center">
           <button
             ref={triggerRef}
