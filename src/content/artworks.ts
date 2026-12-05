@@ -4,8 +4,9 @@
  * - Order in this array = order in the gallery (curated sequence).
  * - `width` / `height` are the original pixel dimensions (used to keep proportions
  *   and prevent layout shift). Update them when replacing an image.
- * - `title`, `technique`, `year` are left empty on purpose: fill them in only with
- *   confirmed information. Empty fields are simply not shown.
+ * - `title` uses owner-confirmed Spanish names with English translations in
+ *   parentheses. Only fill `technique` and `year` with confirmed information.
+ *   Empty fields are simply not shown.
  * - `category` was inferred from the original filenames. Set to null if unsure.
  *
  * To add an artwork: upload the image, create its pointer in src/assets/art/,
@@ -57,6 +58,7 @@ export type Artwork = {
 export const artworks: Artwork[] = [
   {
     id: "expresionista",
+    title: "En mi burbuja de sabiduría (In My Bubble of Wisdom)",
     src: expresionista.url,
     width: 1980,
     height: 1483,
@@ -66,6 +68,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "tecnica-2",
+    title: "Donde nace la fuerza (Where Strength Is Born)",
     src: tecnica2.url,
     width: 1449,
     height: 2000,
@@ -75,6 +78,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "plumilla",
+    title: "Conexión entre las antípodas (Connection Between the Antipodes)",
     src: plumilla.url,
     width: 1398,
     height: 1920,
@@ -84,6 +88,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "retrato-digital",
+    title: "Emoción pura 01 (Pure Emotion 01)",
     src: retratoDigital.url,
     width: 1920,
     height: 1286,
@@ -93,6 +98,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "surrealista",
+    title: "Portal de acceso hacia lo prometido (Gateway to What Was Promised)",
     src: surrealista.url,
     width: 1920,
     height: 1449,
@@ -102,6 +108,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "instrumento",
+    title: "Instrumento espiritual (Spiritual Instrument)",
     src: instrumento.url,
     width: 1273,
     height: 1959,
@@ -111,6 +118,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "tecnica-6",
+    title: "Romperse es liberar la propia esencia (To Break Is to Release One’s Essence)",
     src: tecnica6.url,
     width: 2000,
     height: 1590,
@@ -120,6 +128,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "combinacion",
+    title: "Trascender hacia la luz (Transcending Toward the Light)",
     src: combinacion.url,
     width: 1920,
     height: 1536,
@@ -129,6 +138,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "estilo-creativo",
+    title: "Los turistas verdes (The Green Tourists)",
     src: estiloCreativo.url,
     width: 1077,
     height: 847,
@@ -138,6 +148,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "tecnica",
+    title: "Cada pedazo menos es un pedazo más (Each Piece Less Is a Piece More)",
     src: tecnica.url,
     width: 1280,
     height: 2000,
@@ -147,6 +158,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "tecnica-5",
+    title: "Erupción de sentimientos reprimidos (Eruption of Repressed Feelings)",
     src: tecnica5.url,
     width: 2000,
     height: 1421,
@@ -156,6 +168,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "arte-digital-2d",
+    title: "Ni patria ni muerte (Neither Homeland nor Death)",
     src: arteDigital2d.url,
     width: 1920,
     height: 1187,
@@ -165,6 +178,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "tecnica-4",
+    title: "Corazón fragmentado (Fragmented Heart)",
     src: tecnica4.url,
     width: 1087,
     height: 700,
@@ -174,6 +188,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "ratio-3x2",
+    title: "Pudor adulterado (Adulterated Modesty)",
     src: ratio3x2.url,
     width: 2000,
     height: 1333,
