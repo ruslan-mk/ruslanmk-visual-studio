@@ -20,7 +20,7 @@ type Props = { items: Artwork[]; onOpen: (index: number) => void; protectImages?
 function Tile({ art, idx, onOpen, protectImages }: { art: Artwork; idx: number; onOpen: (i: number) => void; protectImages: boolean }) {
   return (
     <figure className="fade-in w-full">
-      <button onClick={() => onOpen(idx)} className="group block w-full overflow-hidden" aria-label={`View ${art.title ?? art.alt} full size`}>
+      <button onClick={() => onOpen(idx)} className="group block w-full overflow-hidden" aria-label={`View ${art.alt} full size`}>
         <img
           src={art.src}
           alt={art.alt}
@@ -33,7 +33,8 @@ function Tile({ art, idx, onOpen, protectImages }: { art: Artwork; idx: number; 
         />
       </button>
       <figcaption className="label-caps mt-3 flex justify-between gap-4 text-muted-foreground">
-        <span>{art.title ?? ""}</span>
+        {/* Titles belong to the opened artwork only; thumbnails keep showing just the medium. */}
+        <span aria-hidden="true" />
         <span>{art.categories.join(" · ")}</span>
       </figcaption>
     </figure>
