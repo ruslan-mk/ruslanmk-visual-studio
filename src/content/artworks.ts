@@ -97,7 +97,7 @@ export const artworks: Artwork[] = [
   {
     id: "retrato-digital",
     title: "Emoción pura 01 (Pure Emotion 01)",
-    technique: "Acrylic / mixed media on canvas",
+    technique: "DIGITAL PAINTING",
     src: retratoDigital.url,
     width: 1920,
     height: 1286,
