@@ -37,6 +37,13 @@ const NAV = [
   { href: "#contact", label: "Contact" },
 ];
 
+const SECTION_TITLES = [
+  "Selected Works",
+  "Traditional Painting",
+  "Drawing and Illustration",
+  "Digital Painting and Digital Art",
+];
+
 function Index() {
   const [filter, setFilter] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
@@ -107,7 +114,7 @@ function Index() {
       <main>
         <section id="works" className="scroll-mt-0 px-6 py-24 md:px-12 md:py-36">
           <div className="mx-auto mb-16 flex max-w-6xl flex-col gap-6 md:mb-24 md:flex-row md:items-end md:justify-between">
-            <h2 className="font-display text-4xl font-light md:text-5xl">Selected </h2>
+            <h2 className="min-w-0 font-display text-4xl font-light md:text-5xl">{SECTION_TITLES[filter] ?? SECTION_TITLES[0]}</h2>
             <div role="tablist" aria-label="Filter by medium" className="flex flex-wrap gap-x-6 gap-y-2">
               {filters.map((f, i) => (
                 <button
