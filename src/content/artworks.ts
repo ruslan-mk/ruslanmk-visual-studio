@@ -119,7 +119,7 @@ export const artworks: Artwork[] = [
   {
     id: "instrumento",
     title: "Instrumento espiritual (Spiritual Instrument)",
-    technique: "Digital print",
+    technique: "DIGITAL ART",
     src: instrumento.url,
     width: 1273,
     height: 1959,
