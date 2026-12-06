@@ -8,3 +8,4 @@
 - [x] Add and verify the Contact form below existing contact links on desktop/mobile, including a real test submission.
 - [ ] Confirm email delivery after the owner clicks FormSubmit's activation email; blocked on owner activation and inbox confirmation.
 - [x] Add a "More info" button below the About-page portrait linking to https://ruslanmk.crevado.com/about-me and verify desktop/mobile.
+- [x] Restore only Next Level to Drawing, verify Pudor adulterado and Emoción pura 01 in Digital, and preserve the homepage sample.

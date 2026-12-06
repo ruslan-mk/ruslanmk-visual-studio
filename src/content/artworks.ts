@@ -16,6 +16,7 @@
  */
 import expresionista from "@/assets/art/01_pintura_expresionista_creativa.jpg.asset.json";
 import plumilla from "@/assets/art/02_dibujo_plumilla.jpg.asset.json";
+import dibujoRetrato from "@/assets/art/dibujo_retrato.jpg.asset.json";
 import retratoDigital from "@/assets/art/Retrato_digital_2.jpg.asset.json";
 import combinacion from "@/assets/art/trascender_hacia_la_luz.jpg.asset.json";
 import instrumento from "@/assets/art/instrumento_espiritual.jpg.asset.json";
@@ -226,6 +227,18 @@ export const artworks: Artwork[] = [
     categories: ["Digital Art"],
     featured: false,
     file: "01_ratio 3 x 2_10630 px × 7087 px.jpg",
+  },
+  {
+    id: "dibujo-retrato",
+    title: "Next Level",
+    technique: "Graphite",
+    src: dibujoRetrato.url,
+    width: 1241,
+    height: 924,
+    alt: "Graphite portrait drawing of a boy in profile looking at a tablet",
+    categories: ["Traditional Drawing"],
+    featured: false,
+    file: "dibujo_retrato.jpg",
   },
 ];
 
