@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useMemo, useState } from "react";
-import { artworks, closingArtwork, filters, heroArtwork, type Artwork } from "@/content/artworks";
+import { closingArtwork, featuredArtworks, filters, heroArtwork, type Artwork } from "@/content/artworks";
 import { artist, isPlaceholder } from "@/content/artist";
 import { Lightbox } from "@/components/Lightbox";
 import { Gallery } from "@/components/Gallery";
@@ -40,9 +40,9 @@ const NAV = [
 function Index() {
   const [filter, setFilter] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
-  const [lbList, setLbList] = useState<Artwork[]>(artworks);
-  const openAll = (a: Artwork) => { setLbList(artworks); setOpen(artworks.indexOf(a)); };
-  const visible = useMemo(() => artworks.filter(filters[filter]!.match), [filter]);
+  const [lbList, setLbList] = useState<Artwork[]>(featuredArtworks);
+  const openAll = (a: Artwork) => { setLbList(featuredArtworks); setOpen(featuredArtworks.indexOf(a)); };
+  const visible = useMemo(() => featuredArtworks.filter(filters[filter]!.match), [filter]);
   const close = useCallback(() => setOpen(null), []);
 
   return (

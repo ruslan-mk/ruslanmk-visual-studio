@@ -72,7 +72,7 @@ describe("Artwork lightbox", () => {
     expect(screen.getByText("Dimensions: 80 × 60 cm")).toBeInTheDocument();
     const digital = artworks.findIndex((a) => a.id === "instrumento");
     rerender(<Lightbox items={artworks} index={digital} onClose={noop} onChange={noop} />);
-    expect(screen.getByText("Medium: Digital print")).toBeInTheDocument();
+    expect(screen.getByText("Medium: DIGITAL ART")).toBeInTheDocument();
     expect(screen.queryByText(/Dimensions:/)).toBeNull();
   });
 });

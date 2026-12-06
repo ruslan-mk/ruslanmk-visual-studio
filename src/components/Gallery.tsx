@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import type { Artwork } from "@/content/artworks";
 
 /** Groups artworks into rows: landscapes stand alone, portraits pair with the next work. */
@@ -41,44 +40,18 @@ function Tile({ art, idx, onOpen, protectImages }: { art: Artwork; idx: number; 
   );
 }
 
+/**
+ * Two equal columns. The works alternate between them, so both hold the same number of
+ * square tiles and finish at the same height. The earlier parallax drift was removed at
+ * the owner's request for balance: to bring it back, translate the right column by a
+ * scroll-derived offset again.
+ */
 export function Gallery({ items, onOpen, protectImages = false }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [offset, setOffset] = useState(0);
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const el = ref.current;
-      if (!el || window.innerWidth < 768) return setOffset(0);
-      const r = el.getBoundingClientRect();
-      // 0 while the gallery top is at/below the viewport top, so first images start aligned.
-      const progress = -r.top / Math.max(1, r.height - window.innerHeight);
-      setOffset(Math.max(0, Math.min(1, progress)));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
   const left = items.filter((_, i) => i % 2 === 0);
   const right = items.filter((_, i) => i % 2 === 1);
-  // Columns start aligned; the right column then rises faster than the left as you scroll down,
-  // with double the previous 432px travel difference.
-  const shift = -offset * 864;
 
   return (
-    <div ref={ref} className="mx-auto max-w-6xl">
+    <div className="mx-auto max-w-6xl">
       <div className="flex flex-col gap-16 md:hidden">
         {items.map((art, i) => (
           <Tile key={art.id} art={art} idx={i} onOpen={onOpen} protectImages={protectImages} />
@@ -90,7 +63,7 @@ export function Gallery({ items, onOpen, protectImages = false }: Props) {
             <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} protectImages={protectImages} />
           ))}
         </div>
-        <div className="flex flex-col gap-20 will-change-transform lg:gap-28" style={{ transform: `translate3d(0, ${shift}px, 0)` }}>
+        <div className="flex flex-col gap-20 lg:gap-28">
           {right.map((art) => (
             <Tile key={art.id} art={art} idx={items.indexOf(art)} onOpen={onOpen} protectImages={protectImages} />
           ))}

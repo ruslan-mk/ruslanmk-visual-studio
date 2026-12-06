@@ -8,6 +8,8 @@
  *   parentheses. Only fill `technique` and `year` with confirmed information.
  *   Empty fields are simply not shown.
  * - `category` was inferred from the original filenames. Set to null if unsure.
+ * - `featured: false` keeps a work out of the homepage sample ("Selected Works").
+ *   It still appears in its gallery pages under /works.
  *
  * To add an artwork: upload the image, create its pointer in src/assets/art/,
  * import it below and add an entry to the array.
@@ -45,6 +47,8 @@ export type Artwork = {
   alt: string;
   title?: string;
   categories: Category[];
+  /** Set to false to keep the work out of the homepage sample. Defaults to shown. */
+  featured?: boolean;
   technique?: string;
   /** Optional medium, e.g. "Oil on canvas". Fill in only if confirmed. */
   media?: string;
@@ -103,6 +107,7 @@ export const artworks: Artwork[] = [
     height: 1286,
     alt: "Digital portrait of a smiling child with warm painterly textures",
     categories: ["Digital Painting"],
+    featured: false,
     file: "Retrato_digital-2.jpg",
   },
   {
@@ -219,9 +224,13 @@ export const artworks: Artwork[] = [
     height: 1333,
     alt: "Digital artwork of a woman floating through a starry nebula, reaching toward a figure emerging from red smoke",
     categories: ["Digital Art"],
+    featured: false,
     file: "01_ratio 3 x 2_10630 px × 7087 px.jpg",
   },
 ];
+
+/** Works shown in the homepage "Selected Works" sample. */
+export const featuredArtworks = artworks.filter((a) => a.featured !== false);
 
 /** Artwork used on the opening screen. */
 export const heroArtwork = artworks[0]!;
