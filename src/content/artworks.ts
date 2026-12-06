@@ -153,7 +153,7 @@ export const artworks: Artwork[] = [
     width: 1920,
     height: 1536,
     alt: "Crawling cracked figure with one rainbow wing rising from his back over a sepia landscape",
-    categories: ["Traditional Painting", "Digital Art"],
+    categories: ["Digital Art"],
     file: "trascender_hacia_la_luz.jpg",
   },
   {
