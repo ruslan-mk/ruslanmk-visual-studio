@@ -143,7 +143,7 @@ export const artworks: Artwork[] = [
     id: "combinacion",
     title: "Trascender hacia la luz (Transcending Toward the Light)",
     technique: "Acrylic on canvas",
-    dimensions: "100 × 80 cm",
+    dimensions: "4449 × 3559 PX (300 DPI)",
     src: combinacion.url,
     width: 1920,
     height: 1536,
