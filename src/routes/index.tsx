@@ -107,7 +107,7 @@ function Index() {
       <main>
         <section id="works" className="scroll-mt-0 px-6 py-24 md:px-12 md:py-36">
           <div className="mx-auto mb-16 flex max-w-6xl flex-col gap-6 md:mb-24 md:flex-row md:items-end md:justify-between">
-            <h2 className="font-display text-4xl font-light md:text-5xl">Selected Works</h2>
+            <h2 className="font-display text-4xl font-light md:text-5xl">Selected </h2>
             <div role="tablist" aria-label="Filter by medium" className="flex flex-wrap gap-x-6 gap-y-2">
               {filters.map((f, i) => (
                 <button

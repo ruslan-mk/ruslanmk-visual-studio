@@ -239,7 +239,7 @@ export const closingArtwork = artworks.find((a) => a.id === "tecnica") ?? heroAr
 
 /** Filter groups shown above the gallery. */
 export const filters: { label: string; match: (a: Artwork) => boolean }[] = [
-  { label: "All", match: () => true },
+  { label: "SELECTED", match: () => true },
   { label: "Painting", match: (a) => a.categories.includes("Traditional Painting") },
   { label: "Drawing", match: (a) => a.categories.includes("Traditional Drawing") },
   {
