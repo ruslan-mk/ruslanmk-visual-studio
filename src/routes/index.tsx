@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 });
 
 const NAV = [
-  { href: "#works", label: "Works" },
+  { href: "#works", label: "ARTWORKS" },
   { href: "/about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
