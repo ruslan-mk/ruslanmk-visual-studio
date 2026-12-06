@@ -73,7 +73,7 @@ export const artworks: Artwork[] = [
   {
     id: "tecnica-2",
     title: "Donde nace la fuerza (Where Strength Is Born)",
-    technique: "Acrylic on canvas",
+    technique: "DIGITAL ART",
     dimensions: "60 × 80 cm",
     src: tecnica2.url,
     width: 1449,
