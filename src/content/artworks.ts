@@ -130,7 +130,7 @@ export const artworks: Artwork[] = [
   {
     id: "tecnica-6",
     title: "Romperse es liberar la propia esencia (To Break Is to Release One’s Essence)",
-    technique: "Acrylic on canvas",
+    technique: "DIGITAL ART",
     dimensions: "80 × 60 cm",
     src: tecnica6.url,
     width: 2000,
