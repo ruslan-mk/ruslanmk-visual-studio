@@ -8,6 +8,10 @@ import { ContactForm } from "@/components/ContactForm";
 import { Button } from "@/components/ui/button";
 import { Download, Globe, Instagram, Mail } from "lucide-react";
 import portfolioPdf from "@/assets/Coleccion_disponible_arte_ruslan_mk.pdf.asset.json";
+import ogPreview from "@/assets/og-preview.jpg.asset.json";
+
+/** Absolute URL for social/link previews: crawlers need the full domain, not the CDN path. */
+const ogImageUrl = `https://ruslanmk-visual-studio.lovable.app${ogPreview.url}`;
 
 const TITLE = "RUSLAN MK — Painting, Drawing & Digital Art Portfolio";
 const DESC =
@@ -22,10 +26,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      ...(heroArtwork.src.startsWith("https://") ? [
-        { property: "og:image", content: heroArtwork.src },
-        { name: "twitter:image", content: heroArtwork.src },
-      ] : []),
+      { property: "og:image", content: ogImageUrl },
+      { name: "twitter:image", content: ogImageUrl },
     ],
   }),
   component: Index,
