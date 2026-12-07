@@ -13,3 +13,4 @@
 - Keep artist biography on the dedicated /about route using centralized artist content and shared gallery navigation, so the homepage stays focused on artwork and contact.
 - Serve the latest verified editorial portfolio PDF through a lovable-assets pointer; the Contact link downloads the prepared document without regenerating it on demand or introducing backend dependencies or large repository files.
 - Use the owner's chosen FormSubmit relay for contact messages, with shared input validation and honest submission status; do not add storage or server dependencies for this form.
+- Homepage category tabs show every work in that discipline; only SELECTED uses the curated featured sample. Why: owner wants one unified gallery page.

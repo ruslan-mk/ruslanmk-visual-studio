@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useMemo, useState } from "react";
-import { closingArtwork, featuredArtworks, filters, heroArtwork, type Artwork } from "@/content/artworks";
+import { artworks, closingArtwork, featuredArtworks, filters, heroArtwork, type Artwork } from "@/content/artworks";
 import { artist, isPlaceholder } from "@/content/artist";
 import { Lightbox } from "@/components/Lightbox";
 import { Gallery } from "@/components/Gallery";
@@ -49,7 +49,8 @@ function Index() {
   const [open, setOpen] = useState<number | null>(null);
   const [lbList, setLbList] = useState<Artwork[]>(featuredArtworks);
   const openAll = (a: Artwork) => { setLbList(featuredArtworks); setOpen(featuredArtworks.indexOf(a)); };
-  const visible = useMemo(() => featuredArtworks.filter(filters[filter]!.match), [filter]);
+  // SELECTED shows the curated sample; each category tab shows every work in that discipline.
+  const visible = useMemo(() => (filter === 0 ? featuredArtworks : artworks.filter(filters[filter]!.match)), [filter]);
   const close = useCallback(() => setOpen(null), []);
 
   return (
@@ -133,11 +134,6 @@ function Index() {
           </div>
 
           <Gallery items={visible} protectImages onOpen={(i) => { setLbList(visible); setOpen(i); }} />
-          <div className="mx-auto mt-24 max-w-6xl text-center">
-            <Link to="/works" className="label-caps border-b border-muted-foreground pb-1 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground">
-              View all galleries
-            </Link>
-          </div>
         </section>
 
       </main>
