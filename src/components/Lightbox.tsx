@@ -14,6 +14,25 @@ const MIN_ZOOM = 1;
 const MAX_ZOOM = 3;
 const ZOOM_STEP = 0.5;
 
+/**
+ * Inquiry message templates shown in the Purchase Inquire menu.
+ * `[TITULO]` is replaced with the artwork title currently open in the viewer.
+ */
+const WHATSAPP_TEMPLATE = "Hello Ruslan, regarding the art piece: [TITULO]";
+const EMAIL_SUBJECT_TEMPLATE = "Hello Ruslan, regarding the piece of art: [TITULO]";
+
+function fillTemplate(template: string, art: Artwork) {
+  return template.replace("[TITULO]", art.title ?? art.categories.join(" · "));
+}
+
+export function inquiryWhatsAppUrl(art: Artwork) {
+  return `${artist.whatsappUrl}?text=${encodeURIComponent(fillTemplate(WHATSAPP_TEMPLATE, art))}`;
+}
+
+export function inquiryEmailUrl(art: Artwork) {
+  return `mailto:${artist.email}?subject=${encodeURIComponent(fillTemplate(EMAIL_SUBJECT_TEMPLATE, art))}`;
+}
+
 export function Lightbox({ items, index, onClose, onChange }: Props) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -260,7 +279,7 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
               <a
                 ref={firstItemRef}
                 role="menuitem"
-                href={artist.whatsappUrl}
+                href={inquiryWhatsAppUrl(art)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setInquiryOpen(false)}
@@ -270,7 +289,7 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
               </a>
               <a
                 role="menuitem"
-                href={`mailto:${artist.email}`}
+                href={inquiryEmailUrl(art)}
                 onClick={() => setInquiryOpen(false)}
                 className="label-caps block break-all py-2 text-ink-foreground transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-1"
               >

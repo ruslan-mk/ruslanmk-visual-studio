@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { Lightbox } from "@/components/Lightbox";
+import { Lightbox, inquiryEmailUrl, inquiryWhatsAppUrl } from "@/components/Lightbox";
 import { artworks } from "@/content/artworks";
 
 const noop = () => undefined;
@@ -36,12 +36,23 @@ describe("Artwork lightbox", () => {
     fireEvent.click(inquiry);
     expect(screen.getByRole("menuitem", { name: "WhatsApp" })).toHaveAttribute(
       "href",
-      "https://wa.me/5511940593016",
+      "https://wa.me/5511940593016?text=Hello%20Ruslan%2C%20regarding%20the%20art%20piece%3A%20En%20mi%20burbuja%20de%20sabidur%C3%ADa%20(In%20My%20Bubble%20of%20Wisdom)",
     );
     expect(screen.getByRole("menuitem", { name: "lanradarte@gmail.com" })).toHaveAttribute(
       "href",
-      "mailto:lanradarte@gmail.com",
+      "mailto:lanradarte@gmail.com?subject=Hello%20Ruslan%2C%20regarding%20the%20piece%20of%20art%3A%20En%20mi%20burbuja%20de%20sabidur%C3%ADa%20(In%20My%20Bubble%20of%20Wisdom)",
     );
+  });
+
+  it("carries the open artwork's own title in both inquiry links", () => {
+    const painting = artworks[0]!;
+    const digital = artworks.find((a) => a.id === "instrumento")!;
+    expect(inquiryWhatsAppUrl(painting)).toContain(encodeURIComponent(painting.title!));
+    expect(inquiryEmailUrl(painting)).toContain(encodeURIComponent(painting.title!));
+    expect(inquiryWhatsAppUrl(digital)).toContain(encodeURIComponent(digital.title!));
+    expect(inquiryEmailUrl(digital)).toContain(encodeURIComponent(digital.title!));
+    expect(inquiryWhatsAppUrl(digital)).not.toContain(encodeURIComponent(painting.title!));
+    expect(inquiryEmailUrl(digital)).not.toContain(encodeURIComponent(painting.title!));
   });
 
   it("blocks the browser save menu when the opened artwork is right-clicked", () => {
