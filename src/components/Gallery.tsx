@@ -32,9 +32,8 @@ function Tile({ art, idx, onOpen, protectImages }: { art: Artwork; idx: number; 
         />
       </button>
       <figcaption className="label-caps mt-3 flex justify-between gap-4 text-muted-foreground">
-        {/* Titles belong to the opened artwork only; thumbnails keep showing just the medium. */}
-        <span aria-hidden="true" />
-        <span>{art.categories.join(" · ")}</span>
+        {/* Thumbnails show the artwork title in the same label style; the category is no longer printed. */}
+        <span>{art.title ?? art.categories.join(" · ")}</span>
       </figcaption>
     </figure>
   );

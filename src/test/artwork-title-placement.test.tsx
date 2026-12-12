@@ -7,7 +7,7 @@ import { artworks } from "@/content/artworks";
 const noop = () => undefined;
 
 describe("Artwork title placement", () => {
-  it("keeps every title out of the thumbnails", () => {
+  it("shows every artwork title in the thumbnails", () => {
     const { container } = render(<Gallery items={artworks} onOpen={noop} protectImages />);
     const captions = Array.from(container.querySelectorAll("figcaption"));
     // The gallery renders one mobile column and one desktop two-column grid.
@@ -15,10 +15,12 @@ describe("Artwork title placement", () => {
 
     for (const caption of captions) {
       const text = caption.textContent ?? "";
-      for (const art of artworks) {
-        if (!art.title) continue;
-        expect(text).not.toContain(art.title);
-      }
+      const title = caption.querySelector("span")?.textContent ?? "";
+      const match = artworks.find((art) => art.title === title);
+      expect(match).toBeDefined();
+      expect(title).not.toContain("Traditional Painting");
+      expect(title).not.toContain("Traditional Drawing");
+      expect(title).not.toContain("Digital Art");
     }
   });
 
