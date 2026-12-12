@@ -11,3 +11,4 @@
 - [x] Restore only Next Level to Drawing, verify Pudor adulterado and Emoción pura 01 in Digital, and preserve the homepage sample.- [x] Set an absolute og:image from the marked area of the cover painting so link previews show a thumbnail.
 - [x] Set per-artwork WhatsApp message and email subject templates in the viewer inquiry menu and verify both links.
 - Thumbnails now show the artwork title in the label style instead of the category (homepage + subgalleries).
+- [x] Set the site background to the owner-chosen parchment tone #F3F0D8 and harmonize card, border and surface tones.
